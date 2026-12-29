@@ -83,3 +83,28 @@ const HIKMET_HAVUZU={"derkenar": ["\"Çocuklarınızı, içerisinde yaşadığı
     }
   });
 })();
+
+
+// === YENIDEN OY VER BUTONU ===
+setInterval(function() {
+  document.querySelectorAll(".anket-kart").forEach(function(kart) {
+    if (kart.querySelector("input") || kart.querySelector(".yeniden-oy-btn")) return;
+    const sonDiv = kart.lastElementChild;
+    if (!sonDiv) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "yeniden-oy-btn";
+    btn.textContent = "↻ Yeniden Oy Ver";
+    btn.style.cssText = "display:block;margin:6px auto 0;font-size:11px;padding:3px 10px;cursor:pointer;border:1px solid #0056b3;border-radius:4px;background:#fff;color:#0056b3;";
+    btn.onclick = function() {
+      ["a1", "a2", "a3"].forEach(function(id) {
+        if (kart.innerHTML.indexOf(kart.querySelector("h4").textContent) !== -1) {
+          localStorage.removeItem("ooe_anket_secim_" + id);
+          localStorage.removeItem("ooe_anket_" + id);
+        }
+      });
+      location.reload();
+    };
+    kart.appendChild(btn);
+  });
+}, 500);

@@ -1,0 +1,42 @@
+BODY {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif}
+BODY { cursor:  url(http://www.oynaogrenegitimi.com);}
+}
+A:link {
+COLOR: #000080; TEXT-DECORATION: none; verdana: small
+}
+A:visited {
+COLOR: #000080; TEXT-DECORATION: none; verdana: small
+}
+A:hover {
+COLOR: red; TEXT-DECORATION: none
+}
+P {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif
+}
+DIV {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif
+}
+SPAN {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif
+}
+TH {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif
+}
+TD {
+FONT-SIZE: 9pt; FONT-FAMILY: arial,verdana,sans-serif
+}
+.LinedBox {border-top-style: double; border-top-width: 3; border-bottom-style: double; border-bottom-width: 3}
+.BoxSpacing {height: 5}
+.TimeModified {font-family: Arial,Helvetica,Sans-Serif; font-size: 8pt; color: #990000}
+.SubNewsTitle {font-family: Times New Roman; font-size: 13pt;font-weight:bold}
+.SubNewsDetail {font-family: Times New Roman,Times,Serif; font-size: 12pt;color: #000000}
+.ShopLink{font-size:1pt;color:#FFFFFF}
+}
+a:hover{background-image:url('linkyildiz.gif');}
+A:hover { POSITION: relative; TOP: 1.0px; LEFT: 1.0px; }
+
+form {
+ padding:0px;
+ margin:0px;
+}

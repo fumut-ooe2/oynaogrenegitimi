@@ -1,0 +1,9 @@
+﻿<view height="80" width="80" onopen="view_onOpen()">
+  <div enabled="true" height="73" name="div1" width="80" x="2" y="5"
+    onclick="div1_onclick()" background="#000000">
+    <img x="22" y="3" src="mum.PNG"/>
+    <a height="61" name="a1" width="35" x="23" y="7" color="#00000000"
+      size="12" href="http://www.oynaogrenegitimi.com"/>
+  </div>
+  <script src="main.js" />
+</view>

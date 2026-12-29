@@ -1,0 +1,13 @@
+﻿<gadget minimumGoogleDesktopVersion="5.1.0.0">
+	<about>
+		<name>www.oynaogrenegitimi.com</name>
+		<description>ooe@oynaogrenegitimi.com</description>
+		<aboutText>www.oynaogrenegitimi.com</aboutText>
+		<smallIcon>icon_small.png</smallIcon>
+		<icon>icon_large.png</icon>
+		<version>1.0.0.0</version>
+		<author>ooe@oynaogrenegitimi.com</author>
+		<authorWebsite>http://desktop.google.com/plugins.html</authorWebsite>
+		<id>85691745-5967-4E75-A4F6-11CF73ABDD14</id>
+		<copyright></copyright><authorEmail>ooe@oynaogrenegitimi.com</authorEmail></about>
+</gadget>

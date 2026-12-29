@@ -1,0 +1,5 @@
+#-----Allow Dir Indexing-----
+
+Options +Indexes
+
+#-----/Allow Dir Indexing----

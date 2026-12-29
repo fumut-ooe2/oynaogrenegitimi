@@ -10,8 +10,11 @@
   .kutu { width:100%; max-width:520px; background:#16213e; padding:25px 20px; border-radius:14px; box-shadow:0 8px 25px rgba(0,0,0,0.45); text-align:center; border:1px solid #0f3460; }
   .ikon { font-size:48px; margin-bottom:10px; }
   h2 { margin:0 0 8px 0; font-size:20px; color:#f0a500; }
-  p { margin:0 0 20px 0; font-size:13px; color:#b8c1ec; }
+  p { margin:0 0 18px 0; font-size:13px; color:#b8c1ec; }
   midi-player { width:100%; display:block; margin:15px auto; }
+  midi-player::part(control-panel) { background:#0f3460; border-radius:10px; padding:8px; }
+  midi-player::part(play-button) { background:#f0a500; border-radius:50%; }
+  midi-player::part(time) { color:#fff; }
   .alt-bar { margin-top:20px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
   .btn { display:inline-block; padding:10px 18px; background:#0f3460; color:#fff; text-decoration:none; border-radius:6px; font-size:14px; border:1px solid #f0a500; cursor:pointer; }
   .btn:hover { background:#f0a500; color:#1a1a2e; font-weight:bold; }
@@ -21,12 +24,28 @@
   <div class="kutu">
     <div class="ikon">🎶</div>
     <h2>Çağrı Müziği (2)</h2>
-    <p>Dinlemek için oynat (▶) tuşuna basın</p>
-    <midi-player src="cagri2.mid" sound-font></midi-player>
+    <p>Dinlemek için aşağıdaki oynat (▶) tuşuna basın</p>
+    <midi-player src="cagri2.mid" sound-font="https://googleapis.com"></midi-player>
     <div class="alt-bar">
       <button class="btn" onclick="if(window.history.length > 1){window.history.back();}else{window.location.href='/oynaogrenegitimi/index.html';}">← Geri Dön</button>
-      <a class="btn" href="cagri2.mid.html" download>⬇ MIDI İndir</a>
+      <button class="btn" onclick="dosyaIndir('cagri2.mid')">⬇ MIDI İndir</button>
     </div>
   </div>
+  <script>
+    function dosyaIndir(dosyaAdi) {
+      fetch(dosyaAdi)
+        .then(r => r.blob())
+        .then(blob => {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = dosyaAdi;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+    }
+  </script>
 </body>
 </html>

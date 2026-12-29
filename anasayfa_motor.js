@@ -109,29 +109,4 @@ setInterval(function() {
   });
 }, 500);
 
-// === TIKLANASI SAYFALAR MOTORU ===
-(function(){
-  const kutu = document.querySelector('.tiklanasi');
-  if (!kutu) return;
-  const ham = "Diyanet|https://www.diyanet.gov.tr|1 ;; TDV İslam Ansiklopedisi|https://islamansiklopedisi.org.tr|1 ;; Kadı Sicilleri|http://www.kadisicilleri.org|1 ;; Son Peygamber|https://www.sonpeygamber.info|1 ;; Pardus|https://www.pardus.org.tr|1 ;; Pardus Destek|https://pardus.org.tr|1\nTV5|https://www.tv5.com.tr|1 ;; Milli Gazete|https://www.milligazete.com.tr|1 ;; Akra FM|https://www.akra.media|1 ;; Lalegül|https://www.lalegultv.com.tr|1 ;; Anadolu Ajansı|https://www.aa.com.tr|1 ;; Anadolu Gençlik|https://www.agd.org.tr|1 ;; ÖNDER|https://www.onder.org.tr|1 ;; Azim Dağıtım|https://www.azimdagitim.com|1\nGİMDES|https://www.gimdes.org|1 ;; Afia Gıda|https://www.afiagida.com|1 ;; Diyanet Çocuk|https://diyanet.gov.tr|1 ;; İGMG|https://www.igmg.org|1 ;; Akakçe|https://www.akakce.com|1\n3D Mekanlar|3boyutlu/3boyutlu.html|0 ;; Sesli Kur'an|kurankerim/kurankerim.html|0 ;; el-Mektebetü'ş-Şâmile|kutuphane/kutuphane.html|0 ;; AÖF Dersi|ders/ders.html|0 ;; Vizelim|vize/vizem.html|0 ;; Oyna Öğren Eğitimi Temaşası|temasa/temasa.html|0";
-  kutu.innerHTML = '';
-  const baslik = document.createElement('div');
-  baslik.textContent = 'Tıklanası Sayfalar';
-  baslik.style.cssText = 'font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:8px;';
-  kutu.appendChild(baslik);
-  ham.split('\n').forEach(function(satirMetni){
-    const div = document.createElement('div');
-    div.style.cssText = 'margin:5px 0;line-height:1.8;';
-    satirMetni.split(' ;; ').forEach(function(parca, idx){
-      const p = parca.split('|');
-      if (idx > 0) div.appendChild(document.createTextNode('  -  '));
-      const a = document.createElement('a');
-      a.textContent = p[0];
-      a.href = p[1];
-      if (p[2] === '1') { a.target = '_blank'; a.rel = 'noopener'; }
-      if (p[0].indexOf('Temaşası') !== -1) { a.style.fontWeight = 'bold'; a.style.color = '#003366'; }
-      div.appendChild(a);
-    });
-    kutu.appendChild(div);
-  });
-})();
+(function(){var k=document.querySelector('.tiklanasi');if(!k)return;var h="Diyanet|https://diyanet.gov.tr|1 ;; TDV İslam Ansiklopedisi|https://islamansiklopedisi.org.tr|1 ;; Kadı Sicilleri|http://kadisicilleri.org|1 ;; Son Peygamber|https://sonpeygamber.info|1 ;; Pardus|https://pardus.org.tr|1 ;; Pardus Destek|https://pardus.org.tr|1\nTV5|https://tv5.com.tr|1 ;; Milli Gazete|https://milligazete.com.tr|1 ;; Akra FM|https://akra.media|1 ;; Lalegül|https://lalegultv.com.tr|1 ;; Anadolu Ajansı|https://aa.com.tr|1 ;; Anadolu Gençlik|https://agd.org.tr|1 ;; ÖNDER|https://onder.org.tr|1 ;; Azim Dağıtım|https://azimdagitim.com|1\nGİMDES|https://gimdes.org|1 ;; Afia Gıda|https://afiagida.com|1 ;; Diyanet Çocuk|https://diyanet.gov.tr|1 ;; İGMG|https://igmg.org|1 ;; Akakçe|https://akakce.com|1\n3D Mekanlar|3boyutlu/3boyutlu.html|0 ;; Sesli Kur'an|kurankerim/kurankerim.html|0 ;; el-Mektebetü'ş-Şâmile|kutuphane/kutuphane.html|0 ;; AÖF Dersi|ders/ders.html|0 ;; Vizelim|vize/vizem.html|0 ;; Oyna Öğren Eğitimi Temaşası|temasa/temasa.html|0";k.innerHTML='';var b=document.createElement('div');b.textContent='Tıklanası Sayfalar';b.style.cssText='font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:8px;';k.appendChild(b);h.split('\n').forEach(function(s){var d=document.createElement('div');d.style.cssText='margin:5px 0;line-height:1.8;';s.split(' ;; ').forEach(function(x,i){var p=x.split('|');if(i>0)d.appendChild(document.createTextNode('  -  '));var a=document.createElement('a');a.textContent=p[0];a.href=p[1];if(p[2]==='1'){a.target='_blank';a.rel='noopener';}if(p[0].indexOf('Temaşası')!==-1){a.style.fontWeight='bold';a.style.color='#003366';}d.appendChild(a);});k.appendChild(d);});})();

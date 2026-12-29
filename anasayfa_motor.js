@@ -65,12 +65,12 @@ window.sergiDegis=sergiDegis;
 setInterval(()=>sergiDegis(1),5000);
 
 
-// === İNTERAKTİF ANKET MOTORU ===
+// === INTERAKTIF ANKET MOTORU ===
 (function() {
   const VARSAYILAN_OYLAR = {
-    a1:,
-    a2:,
-    a3: [12, 19, 169]
+    a1: new Array(148, 22, 35, 195),
+    a2: new Array(45, 180, 32, 68),
+    a3: new Array(12, 19, 169)
   };
   const BILGI_NOTU = {
     a3: "Bilgi: Peygamber Efendimiz'in (s.a.v.) cenaze namazını Müslümanlar gruplar halinde, imamsız olarak münferiden kılmışlardır."

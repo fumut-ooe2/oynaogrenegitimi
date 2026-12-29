@@ -63,3 +63,84 @@ function sergiDegis(y){
 }
 window.sergiDegis=sergiDegis;
 setInterval(()=>sergiDegis(1),5000);
+
+
+// === İNTERAKTİF ANKET MOTORU ===
+(function() {
+  const VARSAYILAN_OYLAR = {
+    a1:,
+    a2:,
+    a3: [12, 19, 169]
+  };
+  const BILGI_NOTU = {
+    a3: "Bilgi: Peygamber Efendimiz'in (s.a.v.) cenaze namazını Müslümanlar gruplar halinde, imamsız olarak münferiden kılmışlardır."
+  };
+
+  function oylariGetir(id) {
+    try {
+      const kayit = localStorage.getItem("ooe_anket_" + id);
+      if (kayit) return JSON.parse(kayit);
+    } catch (e) {}
+    return VARSAYILAN_OYLAR[id].slice();
+  }
+
+  function sonucGoster(kart, id, secilenIdx) {
+    const oylar = oylariGetir(id);
+    if (secilenIdx !== null && secilenIdx >= 0) {
+      oylar[secilenIdx] = (oylar[secilenIdx] || 0) + 1;
+      try {
+        localStorage.setItem("ooe_anket_" + id, JSON.stringify(oylar));
+        localStorage.setItem("ooe_anket_secim_" + id, String(secilenIdx));
+      } catch (e) {}
+    }
+    const toplam = oylar.reduce((a, b) => a + b, 0) || 1;
+    const etiketler = Array.from(kart.querySelectorAll("label"));
+    let html = "<h4>" + kart.querySelector("h4").textContent + "</h4>";
+
+    etiketler.forEach((lbl, idx) => {
+      const metin = lbl.textContent.trim();
+      const oy = oylar[idx] || 0;
+      const yuzde = Math.round((oy / toplam) * 100);
+      const seciliMi = (String(idx) === localStorage.getItem("ooe_anket_secim_" + id));
+      const renk = seciliMi ? "#2e7d32" : "#0056b3";
+      html += '<div style="margin:6px 0;font-size:12px;text-align:left;">' +
+        '<div style="display:flex;justify-content:space-between;">' +
+        '<span>' + (seciliMi ? "✔ " : "") + metin + '</span>' +
+        '<b>%' + yuzde + '</b></div>' +
+        '<div style="background:#e9ecef;height:7px;border-radius:4px;overflow:hidden;margin-top:2px;">' +
+        '<div style="width:' + yuzde + '%;height:100%;background:' + renk + ';"></div></div></div>';
+    });
+
+    html += '<div style="font-size:11px;color:#555;margin-top:6px;text-align:right;">Toplam: ' + toplam + ' oy</div>';
+    if (BILGI_NOTU[id]) {
+      html += '<div style="margin-top:6px;padding:6px;background:#e8f5e9;border-left:3px solid #2e7d32;font-size:11px;color:#1b5e20;text-align:left;">' + BILGI_NOTU[id] + '</div>';
+    }
+    kart.innerHTML = html;
+  }
+
+  document.querySelectorAll(".anket-kart").forEach(function(kart) {
+    const ilkInput = kart.querySelector('input[type="radio"]');
+    if (!ilkInput) return;
+    const id = ilkInput.name;
+    const btn = kart.querySelector("button");
+
+    if (localStorage.getItem("ooe_anket_secim_" + id) !== null) {
+      sonucGoster(kart, id, -1);
+      return;
+    }
+
+    if (btn) {
+      btn.removeAttribute("onclick");
+      btn.onclick = function() {
+        const secili = kart.querySelector('input[name="' + id + '"]:checked');
+        if (!secili) {
+          alert("Lütfen önce bir seçenek işaretleyiniz.");
+          return;
+        }
+        const tumInputlar = Array.from(kart.querySelectorAll('input[name="' + id + '"]'));
+        const idx = tumInputlar.indexOf(secili);
+        sonucGoster(kart, id, idx);
+      };
+    }
+  });
+})();

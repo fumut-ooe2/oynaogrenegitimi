@@ -50,7 +50,7 @@ const HIKMET_HAVUZU={"derkenar": ["\"Çocuklarınızı, içerisinde yaşadığı
         '<div style="width:' + yuzde + '%;height:100%;background:' + renk + ';"></div></div></div>';
     });
 
-    html += '<div style="font-size:11px;color:#555;margin-top:6px;text-align:right;">Toplam: ' + toplam + ' oy</div>';
+    html += '<div style="font-size:11px;color:#555;margin-top:6px;text-align:right;">Toplam: ' + toplam + ' oy ' + '<a href="#" onclick="localStorage.removeItem(\'ooe_anket_secim_' + id + '\');localStorage.removeItem(\'ooe_anket_' + id + '\');location.reload();return false;" style="margin-left:8px;color:#0056b3;text-decoration:underline;">↻ Yeniden Oy Ver</a></div>';
     if (BILGI_NOTU[id]) {
       html += '<div style="margin-top:6px;padding:6px;background:#e8f5e9;border-left:3px solid #2e7d32;font-size:11px;color:#1b5e20;text-align:left;">' + BILGI_NOTU[id] + '</div>';
     }

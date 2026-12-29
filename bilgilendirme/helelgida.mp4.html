@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>helelgida - Oyna Öğren Eğitimi</title>
+<style>
+  body { margin:0; padding:15px; background:#1a1a2e; color:#fff; font-family:Arial, sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:100vh; box-sizing:border-box; }
+  .kutu { width:100%; max-width:850px; background:#16213e; padding:20px; border-radius:12px; box-shadow:0 8px 25px rgba(0,0,0,0.4); text-align:center; }
+  h2 { margin:0 0 15px 0; font-size:18px; color:#e94560; }
+  .alt-bar { margin-top:15px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:10px 18px; background:#0f3460; color:#fff; text-decoration:none; border-radius:6px; font-size:14px; border:1px solid #e94560; cursor:pointer; }
+  .btn:hover { background:#e94560; }
+</style>
+</head>
+<body>
+  <div class="kutu">
+    <h2>helelgida</h2>
+    <video controls autoplay playsinline style="width:100%; max-height:80vh; border-radius:8px; background:#000;"><source src="helelgida.mp4" type="video/mp4">Tarayıcınız video etiketini desteklemiyor.</video>
+    <div class="alt-bar">
+      <button class="btn" onclick="history.back()">← Geri Dön</button>
+      <a class="btn" href="helelgida.mp4" download>⬇ Dosyayı İndir</a>
+    </div>
+  </div>
+</body>
+</html>

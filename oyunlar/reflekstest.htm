@@ -1,0 +1,172 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<HTML><HEAD>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script src="/ruffle/ruffle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 6px; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; }
+  table { max-width: 100% !important; }
+  @media (max-width: 768px) {
+    table, tbody, tr, td { display: block !important; width: 100% !important; text-align: center !important; }
+    td { padding: 4px 0 !important; }
+  }
+</style>
+
+<TITLE>Oyna Öğren Eğitimi _ REFLEKS TEST</TITLE>
+<META http-equiv=Content-Type content="text/html; charset="utf-8">
+<META content="MSHTML 6.00.6000.16525" name=GENERATOR>
+<style type="text/css">
+<!--
+.style1 {
+	color: #990066;
+	font-size: 24px;
+	font-weight: bold;
+}
+.style2 {color: #330000}
+-->
+</style>
+</HEAD>
+<BODY>
+<DIV id=a1e8e9a33 
+style="PADDING-RIGHT: 0px; PADDING-LEFT: 0px; PADDING-BOTTOM: 0px; MARGIN: 0px; PADDING-TOP: 0px; TEXT-ALIGN: center" 
+align=center>
+  <p>
+  <body>
+<embed src="../../ooe/ooe2.swf" width="400" height="70"> </embed><p>&nbsp;</p>
+</DIV> 
+<CENTER>
+<P class="style1">Hadi Refleksinizi TEST Ediniz !</P>
+<p class="style2">"Başlat butonuna bastıktan sonra bir süre 
+  bekliyorsunuz, kutu içerisinde ki renk değiştiği anda </p>
+<p><span class="style2">dur tuşuna basip ne kadar hızlı 
+    veya yavaş olduğunuzu görüyorsunuz !"
+</span></p>
+<p>  
+    <SCRIPT language=JavaScript>
+<!--
+
+//Reflext Tester- By Andy Scott (based on script by Jasper van Zandbeek)
+//http://www.geocities.com/SiliconValley/Station/4320/
+//Submitted to Dynamic Drive for inclusion
+//Visit http://www.dynamicdrive.com for this script
+
+var startTime=new Date();
+var endTime=new Date();
+var startPressed=false;
+var bgChangeStarted=false;
+var maxWait=20;
+var timerID;
+
+
+var colors=new Array("tomato","chocolate","limegreen","crimson","darkslategray",
+"aliceblue","mediumslateblue","cornflowerblue","darkorchid","darkkhaki","coral",
+"darkolivegreen","cadetblue")
+
+if (document.all||document.getElementById)
+document.write('<div id="reflex" style="width:135;height:135;border:1px solid black" onClick="stopTest()"></div>')
+
+function startTest()
+{
+        if (document.all)
+        document.all.reflex.style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+        else if (document.getElementById)
+	document.getElementById("reflex").style.backgroundColor=colors[Math.floor(Math.random()*colors.length)];
+        else if (document.layers)
+        document.reflexns.document.reflexns_sub.document.bgColor=colors[Math.floor(Math.random()*colors.length)];
+	bgChangeStarted=true;
+	startTime=new Date();
+}
+
+function remark(responseTime)
+{
+	var responseString="";
+	if (responseTime < 0.10)
+		responseString="MAAŞALLAH ÇOK İYİSİN!";
+	if (responseTime >= 0.10 && responseTime < 0.20)
+		responseString="HOŞ ZAMANLAMA!";
+	if (responseTime >=0.20 && responseTime < 0.30)
+		responseString="CALIŞ BEYAA DAHA İYİ OLABİLİR...";
+	if (responseTime >=0.30 && responseTime < 0.60)
+		responseString="OO OLMAZ BEYAA ÇALIŞMALISIN!";
+	if (responseTime >=0.60 && responseTime < 1)
+		responseString="ELEMAN BİRŞEYLERMİ VAR DURUMUN NE?";
+	if (responseTime >=1)
+		responseString="TAMAMEN UYUYORSUN SEN BEYAA HAYIRLAR OLSUN!!?";
+
+	return responseString;
+}
+
+function stopTest()
+{
+	if(bgChangeStarted)
+	{
+		endTime=new Date();
+		var responseTime=(endTime.getTime()-startTime.getTime())/1000;
+                if (document.all)
+		document.all.reflex.style.backgroundColor="white";
+                else if (document.getElementById)
+		document.getElementById("reflex").style.backgroundColor="white";
+                else if (document.layers)
+                document.reflexns.document.reflexns_sub.document.bgColor="white";      
+		alert("Refleks hızınız bu işte: " + responseTime + " seconds " + "\n" + remark(responseTime));
+		startPressed=false;
+		bgChangeStarted=false;
+	}
+	else
+	{
+		if (!startPressed)
+		{
+			alert("ilk once başlat tuşuna basıp sonra dur tuşuna basacaksın kardeşşş");
+		}
+		else
+		{       
+			clearTimeout(timerID);
+			startPressed=false;             
+			alert("hop hop bu ne hız daha renk değişmedi beyaa !");
+		}               
+	}
+}
+
+var randMULTIPLIER=0x015a4e35;
+var randINCREMENT=1;
+var today=new Date();
+var randSeed=today.getSeconds();
+function randNumber()
+{
+	randSeed = (randMULTIPLIER * randSeed + randINCREMENT) % (1 << 31);
+	return((randSeed >> 15) & 0x7fff) / 32767;
+}
+
+function startit()
+{
+	if(startPressed)
+	{
+		alert("Zaten başlattın kardeş eleman bekleyecen renk değişince dur tuşuna bas");
+		return;
+	}
+	else
+	{
+		startPressed=true; 
+		timerID=setTimeout('startTest()', 6000*randNumber());
+	}
+}
+// --> 
+  </SCRIPT>
+  </p>
+<p><BR>
+</p>
+<ILAYER id=reflexns width="135;" height="135;"><LAYER id=reflexns_sub 
+width="135;" height="135;" left="0" top="0" bgColor="yellow"></LAYER></ILAYER>
+<FORM name=response><INPUT style="FONT-WEIGHT: bold" onclick=startit() type=button value="  Başlat  "> 
+  <INPUT style="FONT-WEIGHT: bold" onclick=stopTest() type=button value="  Dur  "> 
+</FORM>
+<P align=center>&nbsp;</P>
+</CENTER>
+<XMP></XMP></NOSCRIPT>
+<SCRIPT language=javascript 
+src="test_frame_size.js"></SCRIPT>
+
+
+<NOSCRIPT><IMG alt="" src="m.gif"> </NOSCRIPT><!-- END RedSheriff Measurement V5 --><!-- Begin Sitestat4 code -->
+
+<!-- End Sitestat4 code --></BODY></HTML>

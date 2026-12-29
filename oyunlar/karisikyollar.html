@@ -1,6 +1,7 @@
-<html>
+<html>
+
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script src="/ruffle/ruffle.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script src="../ruffle/ruffle.js"></script>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 6px; overflow-x: hidden; }
@@ -12,290 +13,577 @@
   }
 </style>
 
-
-<meta http-equiv="Content-Type" content="text/html; charset="utf-8">
-   <meta http-equiv="content-language" content="TR">
-      <meta name="keywords" content="hava tahmini, yagis, firtina, meteoroloji, meteorology, ba&#351;bakanl&#305;k, basbakanlik, kamu, yagmur, ya&#287;mur, dolu, kar, sis, hava, hava durumu, tahmin, ya&#287;&#305;&#351;, sel, f&#305;rt&#305;na,so&#287;uk, iklim, gözlem, rasat, uçuculuk, havac&#305;l&#305;k, denizcilik, dalga, yatç&#305;l&#305;k, bas&#305;n, basin, medya,">
-   
-   <title>Oyna Öğren Eğitimi</title>
-</HEAD>
-<BODY>
-<CENTER>
-
-<TABLE border=0 cellPadding=0 cellSpacing=1 class=tablo>
-<tr><td><h1 align="center">
-  <a href=""><img src="../ooe/mum.JPG" width="38" height="70" border="0"></a></h1>
-    <h1 align="center"><font color="#000099">Karışık &nbsp;Yollar </font></h1></td></tr>
-<tr>
-
-<td valign=top>
-
-<center>
-<P><SPAN id=movetext></SPAN><SPAN id=movecounttext></SPAN></P>
-<TABLE id=otable cellSpacing=0 cellPadding=0 border=0>
-  <TBODY></TBODY></TABLE>
-<SCRIPT language=JavaScript>
-var colorWall = "blue", colorCur = "red", colorTrail = "#dddddd", colorSolve = "yellow", colorSolveTrail = "#eeee00";
-var vsize = 0, vzMax = 0, vxStart, vxCur, vyCur, vcMove, vfSolved, vfSolution;
-var vrgMaze, vrgxDir = new Array(0, -1, 0, 1), vrgyDir = new Array(-1, 0, 1, 0);
-CreateMaze(15);
-
-function CreateMaze(size) {
-  var orow, ocell;
-  var zMax, x, y, xCur, yCur, xNew, yNew, ccell, dir, idir, xInc, yInc;
-
-  size = Math.floor(size);
-  if (size < 2) {
-    alert("Maze size must be at least 2");
-    return;
-  }
-  zMax = size * 2 + 1;
-  vrgMaze = new Array(zMax * zMax);
-  for (y = 0; y < zMax * zMax; y++)
-    vrgMaze[y] = -1;
-  xCur = Math.floor(Math.random() * size) * 2 + 1;
-  yCur = 1;
-  vxStart = vxCur = xCur; vyCur = yCur;
-  vrgMaze[xCur] = vrgMaze[zMax + xCur] = 1;
-  ccell = size * size - 1;
-  xInc = yInc = 2;
-
-  LNextPassage: while (ccell > 0) {
-    dir = Math.floor(Math.random() * 4);
-    for (idir = 0; idir < 4; idir++) {
-      xNew = xCur + vrgxDir[dir] * 2;
-      yNew = yCur + vrgyDir[dir] * 2;
-      if (xNew < 0 || yNew < 0 || xNew >= zMax || yNew >= zMax)
-        break;
-      if (vrgMaze[yNew * zMax + xNew] < 0) {
-        vrgMaze[(yCur + vrgyDir[dir]) * zMax + (xCur + vrgxDir[dir])] = vrgMaze[yNew * zMax + xNew] = 0;
-        ccell--;
-        if (ccell < 1) {
-          xNew = Math.floor(Math.random() * size) * 2 + 1;
-          vrgMaze[(zMax - 1) * zMax + xNew] = 0;
-        }
-        xCur = xNew; yCur = yNew;
-        continue LNextPassage;
-      }
-      dir = (dir + 1) & 3;
-    }
-
-    
-    do {
-      xCur += xInc;
-      if (xCur < 0 || xCur >= zMax) {
-        xCur -= xInc;
-        yCur += yInc;
-        xInc = -xInc;
-        if (yCur < 0 || yCur >= zMax) {
-          yCur -= yInc;
-          yInc = -yInc;
-        }
-      }
-    } while (vrgMaze[yCur * zMax + xCur] < 0);
-  }
-
-  /*if (vsize < 0) {
-    vsize = -vsize;
-    for (y = 0; y < zMax; y++) {
-      orow = otable.rows(y);
-      orow.height = 5 + 10 * (y & 1);
-      for (x = 0; x < zMax; x++) {
-        ocell = orow.cells(x);
-        ocell.width = 5 + 10 * (x & 1);
-        if (x & y & 1)
-          ocell.onmouseover = MouseOverCell;
-      }
-    }
-  }*/
-
-  
-  if (size < vsize) {
-    for (y = zMax; y < vzMax; y++)
-      otable.deleteRow();
-    for (y = 0; y < zMax; y++) {
-      orow = otable.rows(y);
-      for (x = zMax; x < vzMax; x++)
-        orow.deleteCell();
-    }
-  } else if (size > vsize) {
-    for (y = 0; y < vzMax; y++) {
-      orow = otable.rows(y);
-      for (x = vzMax; x < zMax; x++) {
-        ocell = orow.insertCell();
-        ocell.width = 5 + 10 * (x & 1);
-        if (x & y & 1)
-          ocell.onmouseover = MouseOverCell;
-      }
-    }
-    for (y = vzMax; y < zMax; y++) {
-      orow = otable.insertRow();
-      orow.height = 5 + 10 * (y & 1);
-      for (x = 0; x < zMax; x++) {
-        ocell = orow.insertCell();
-        ocell.width = 5 + 10 * (x & 1);
-        if (x & y & 1)
-          ocell.onmouseover = MouseOverCell;
-      }
-    }
-  }
-
-  
-  for (y = 0; y < zMax; y++)
-    for (x = 0; x < zMax; x++)
-      otable.rows(y).cells(x).bgColor = vrgMaze[y * zMax + x] < 0 ? colorWall : "";
-
-  MarkTrail(vxCur, 0);
-  otable.rows(1).cells(vxCur).bgColor = colorCur;
-  movetext.innerText = "Hareket Sayısı: ";
-  movecounttext.innerText = 0;
-  vfSolved = vfSolution = false; vcMove = 0;
-  vsize = size; vzMax = zMax;
-}
-
-
-function MarkTrail(x, y) {
-  otable.rows(y).cells(x).bgColor = vrgMaze[y * vzMax + x] < 2 ? colorTrail : colorSolveTrail;
-}
-
-function MoveCell(x, y) {
-  var xMid, yMid;
-
-  xMid = (x + vxCur) >> 1; yMid = (y + vyCur) >> 1;
-  if (vrgMaze[yMid * vzMax + xMid] >= 0) {
-    MarkTrail(vxCur, vyCur); MarkTrail(xMid, yMid);
-    vxCur = x; vyCur = y;
-    vrgMaze[yMid * vzMax + xMid] |= 1;
-    vrgMaze[vyCur * vzMax + vxCur] |= 1;
-    otable.rows(y).cells(x).bgColor = colorCur;
-    if (!vfSolved) {
-      vcMove++;
-      movecounttext.innerText = vcMove;
-      if (vyCur == vsize * 2 - 1 && vrgMaze[(vyCur + 1) * vzMax + vxCur] >= 0) {
-        vfSolved = true;
-        vrgMaze[(vyCur + 1) * vzMax + vxCur] |= 1;
-        MarkTrail(vxCur, vyCur + 1);
-        movetext.innerText = "Bitirmek İçin Yaptığınız Hareket: ";
-        alert("TEBRİKLER!");
-      }
-    }
-  }
-}
-
-function MouseOverCell() {
-  var x, y;
-
-  x = this.cellIndex; y = this.parentNode.rowIndex;
-  if (Math.abs(x - vxCur) + Math.abs(y - vyCur) == 2)
-    MoveCell(x, y);
-}
-
-function document::onkeypress() {
-  var x, y, dir;
-
-  if (this.activeElement == mazesize)
-    return;
-  switch (event.keyCode) {
-  case 56 /*8*/: dir = 0; break;
-  case 52 /*4*/: dir = 1; break;
-  case 50 /*2*/: case 53/*5*/: dir = 2; break;
-  case 54 /*6*/: dir = 3; break;
-  case 67 /*C*/: case 99/*c*/: CreateMaze(mazesize.value); return;
-  case 84 /*T*/: case 116/*t*/: GotoStart(); return;
-  case 83 /*S*/: case 115/*s*/: SolveMaze(); return;
-  default: return;
-  }
-  x = vxCur + vrgxDir[dir] * 2; y = vyCur + vrgyDir[dir] * 2;
-  if (x < 0 || y < 0 || x >= vzMax || y >= vzMax)
-    return;
-  MoveCell(x, y);
-}
-
-function GotoStart() {
-  if (vxCur == vxStart && vyCur == 1) {
-    alert("You are already at the start of the Maze.");
-    return;
-  }
-  MarkTrail(vxCur, vyCur);
-  vxCur = vxStart; vyCur = 1;
-  otable.rows(vyCur).cells(vxCur).bgColor = colorCur;
-}
-
-function DirDeadEnd(x, y) {
-  var cdir = 0, dir, dirSav, t;
-
-  for (dir = 0; dir < 4; dir++) {
-    t = vrgMaze[(y + vrgyDir[dir]) * vzMax + (x + vrgxDir[dir])];
-    if (t == 0 || t == 1) {
-      cdir++;
-      dirSav = dir;
-    }
-  }
-  if (cdir != 1)
-    dirSav = -1;
-  return dirSav;
-}
-
-function SolveMaze() {
-  var x1, y1, x2, y2, n, dir;
-
-  if (vfSolution) {
-    for (y1 = 0; y1 < vzMax; y1++) {
-      for (x1 = 0; x1 < vzMax; x1++) {
-        n = vrgMaze[y1 * vzMax + x1];
-        if (n < 0)
-          continue;
-        if (n & 2) {
-          otable.rows(y1).cells(x1).bgColor = n & 1 ? colorTrail : "";
-          vrgMaze[y1 * vzMax + x1] = n ^ 2;
-        }
-      }
-    }
-  } else {
-
-      for (y1 = 1; y1 < vzMax; y1 += 2) {
-      for (x1 = 1; x1 < vzMax; x1 += 2) {
-        dir = DirDeadEnd(x1, y1);
-        if (dir >= 0) {
-          x2 = x1; y2 = y1;
-          do {
-            vrgMaze[y2 * vzMax + x2] |= 2;
-            x2 += vrgxDir[dir]; y2 += vrgyDir[dir];
-            vrgMaze[y2 * vzMax + x2] |= 2;
-            x2 += vrgxDir[dir]; y2 += vrgyDir[dir];
-            dir = DirDeadEnd(x2, y2);
-          } while (dir >= 0);
-        }
-      }
-    }
-
-      for (y1 = 0; y1 < vzMax; y1++) {
-      for (x1 = 0; x1 < vzMax; x1++) {
-        n = vrgMaze[y1 * vzMax + x1];
-        if (n < 0)
-          continue;
-        else if (n == 0)
-          otable.rows(y1).cells(x1).bgColor = colorSolve;
-        else if (n == 1)
-          otable.rows(y1).cells(x1).bgColor = colorSolveTrail;
-        vrgMaze[y1 * vzMax + x1] ^= 2;
-      }
-    }
-  }
-  otable.rows(vyCur).cells(vxCur).bgColor = colorCur;
-  vfSolution = !vfSolution;
-}
-</SCRIPT>
-
-<P>Karışık Yollar  Büyüklüğü&nbsp;
-  <INPUT maxLength=3 size=3 value=15 name=mazesize><BUTTON 
-onclick=CreateMaze(mazesize.value)>Yeni Oyun</BUTTON>&nbsp;<BUTTON 
-onclick=SolveMaze()>Çözüm</BUTTON></P>
-Sağ= 6&nbsp;&nbsp; Sol= 4&nbsp;&nbsp; Yukarı= 8&nbsp;&nbsp; Aşağı= 5
-</CENTER>
-</td>
-</tr>
-</table>
-</BODY>
-</HTML>
-</BODY></HTML>
+
+
+<meta http-equiv="Content-Type" content="text/html; charset="utf-8">
+
+   <meta http-equiv="content-language" content="TR">
+
+      <meta name="keywords" content="hava tahmini, yagis, firtina, meteoroloji, meteorology, ba&#351;bakanl&#305;k, basbakanlik, kamu, yagmur, ya&#287;mur, dolu, kar, sis, hava, hava durumu, tahmin, ya&#287;&#305;&#351;, sel, f&#305;rt&#305;na,so&#287;uk, iklim, gözlem, rasat, uçuculuk, havac&#305;l&#305;k, denizcilik, dalga, yatç&#305;l&#305;k, bas&#305;n, basin, medya,">
+
+   
+
+   <title>Oyna Öğren Eğitimi</title>
+
+</HEAD>
+
+<BODY>
+
+<CENTER>
+
+
+
+<TABLE border=0 cellPadding=0 cellSpacing=1 class=tablo>
+
+<tr><td><h1 align="center">
+
+  <a href=""><img src="../ooe/mum.JPG" width="38" height="70" border="0"></a></h1>
+
+    <h1 align="center"><font color="#000099">Karışık &nbsp;Yollar </font></h1></td></tr>
+
+<tr>
+
+
+
+<td valign=top>
+
+
+
+<center>
+
+<P><SPAN id=movetext></SPAN><SPAN id=movecounttext></SPAN></P>
+
+<TABLE id=otable cellSpacing=0 cellPadding=0 border=0>
+
+  <TBODY></TBODY></TABLE>
+
+<SCRIPT language=JavaScript>
+
+var colorWall = "blue", colorCur = "red", colorTrail = "#dddddd", colorSolve = "yellow", colorSolveTrail = "#eeee00";
+
+var vsize = 0, vzMax = 0, vxStart, vxCur, vyCur, vcMove, vfSolved, vfSolution;
+
+var vrgMaze, vrgxDir = new Array(0, -1, 0, 1), vrgyDir = new Array(-1, 0, 1, 0);
+
+CreateMaze(15);
+
+
+
+function CreateMaze(size) {
+
+  var orow, ocell;
+
+  var zMax, x, y, xCur, yCur, xNew, yNew, ccell, dir, idir, xInc, yInc;
+
+
+
+  size = Math.floor(size);
+
+  if (size < 2) {
+
+    alert("Maze size must be at least 2");
+
+    return;
+
+  }
+
+  zMax = size * 2 + 1;
+
+  vrgMaze = new Array(zMax * zMax);
+
+  for (y = 0; y < zMax * zMax; y++)
+
+    vrgMaze[y] = -1;
+
+  xCur = Math.floor(Math.random() * size) * 2 + 1;
+
+  yCur = 1;
+
+  vxStart = vxCur = xCur; vyCur = yCur;
+
+  vrgMaze[xCur] = vrgMaze[zMax + xCur] = 1;
+
+  ccell = size * size - 1;
+
+  xInc = yInc = 2;
+
+
+
+  LNextPassage: while (ccell > 0) {
+
+    dir = Math.floor(Math.random() * 4);
+
+    for (idir = 0; idir < 4; idir++) {
+
+      xNew = xCur + vrgxDir[dir] * 2;
+
+      yNew = yCur + vrgyDir[dir] * 2;
+
+      if (xNew < 0 || yNew < 0 || xNew >= zMax || yNew >= zMax)
+
+        break;
+
+      if (vrgMaze[yNew * zMax + xNew] < 0) {
+
+        vrgMaze[(yCur + vrgyDir[dir]) * zMax + (xCur + vrgxDir[dir])] = vrgMaze[yNew * zMax + xNew] = 0;
+
+        ccell--;
+
+        if (ccell < 1) {
+
+          xNew = Math.floor(Math.random() * size) * 2 + 1;
+
+          vrgMaze[(zMax - 1) * zMax + xNew] = 0;
+
+        }
+
+        xCur = xNew; yCur = yNew;
+
+        continue LNextPassage;
+
+      }
+
+      dir = (dir + 1) & 3;
+
+    }
+
+
+
+    
+
+    do {
+
+      xCur += xInc;
+
+      if (xCur < 0 || xCur >= zMax) {
+
+        xCur -= xInc;
+
+        yCur += yInc;
+
+        xInc = -xInc;
+
+        if (yCur < 0 || yCur >= zMax) {
+
+          yCur -= yInc;
+
+          yInc = -yInc;
+
+        }
+
+      }
+
+    } while (vrgMaze[yCur * zMax + xCur] < 0);
+
+  }
+
+
+
+  /*if (vsize < 0) {
+
+    vsize = -vsize;
+
+    for (y = 0; y < zMax; y++) {
+
+      orow = otable.rows(y);
+
+      orow.height = 5 + 10 * (y & 1);
+
+      for (x = 0; x < zMax; x++) {
+
+        ocell = orow.cells(x);
+
+        ocell.width = 5 + 10 * (x & 1);
+
+        if (x & y & 1)
+
+          ocell.onmouseover = MouseOverCell;
+
+      }
+
+    }
+
+  }*/
+
+
+
+  
+
+  if (size < vsize) {
+
+    for (y = zMax; y < vzMax; y++)
+
+      otable.deleteRow();
+
+    for (y = 0; y < zMax; y++) {
+
+      orow = otable.rows(y);
+
+      for (x = zMax; x < vzMax; x++)
+
+        orow.deleteCell();
+
+    }
+
+  } else if (size > vsize) {
+
+    for (y = 0; y < vzMax; y++) {
+
+      orow = otable.rows(y);
+
+      for (x = vzMax; x < zMax; x++) {
+
+        ocell = orow.insertCell();
+
+        ocell.width = 5 + 10 * (x & 1);
+
+        if (x & y & 1)
+
+          ocell.onmouseover = MouseOverCell;
+
+      }
+
+    }
+
+    for (y = vzMax; y < zMax; y++) {
+
+      orow = otable.insertRow();
+
+      orow.height = 5 + 10 * (y & 1);
+
+      for (x = 0; x < zMax; x++) {
+
+        ocell = orow.insertCell();
+
+        ocell.width = 5 + 10 * (x & 1);
+
+        if (x & y & 1)
+
+          ocell.onmouseover = MouseOverCell;
+
+      }
+
+    }
+
+  }
+
+
+
+  
+
+  for (y = 0; y < zMax; y++)
+
+    for (x = 0; x < zMax; x++)
+
+      otable.rows(y).cells(x).bgColor = vrgMaze[y * zMax + x] < 0 ? colorWall : "";
+
+
+
+  MarkTrail(vxCur, 0);
+
+  otable.rows(1).cells(vxCur).bgColor = colorCur;
+
+  movetext.innerText = "Hareket Sayısı: ";
+
+  movecounttext.innerText = 0;
+
+  vfSolved = vfSolution = false; vcMove = 0;
+
+  vsize = size; vzMax = zMax;
+
+}
+
+
+
+
+
+function MarkTrail(x, y) {
+
+  otable.rows(y).cells(x).bgColor = vrgMaze[y * vzMax + x] < 2 ? colorTrail : colorSolveTrail;
+
+}
+
+
+
+function MoveCell(x, y) {
+
+  var xMid, yMid;
+
+
+
+  xMid = (x + vxCur) >> 1; yMid = (y + vyCur) >> 1;
+
+  if (vrgMaze[yMid * vzMax + xMid] >= 0) {
+
+    MarkTrail(vxCur, vyCur); MarkTrail(xMid, yMid);
+
+    vxCur = x; vyCur = y;
+
+    vrgMaze[yMid * vzMax + xMid] |= 1;
+
+    vrgMaze[vyCur * vzMax + vxCur] |= 1;
+
+    otable.rows(y).cells(x).bgColor = colorCur;
+
+    if (!vfSolved) {
+
+      vcMove++;
+
+      movecounttext.innerText = vcMove;
+
+      if (vyCur == vsize * 2 - 1 && vrgMaze[(vyCur + 1) * vzMax + vxCur] >= 0) {
+
+        vfSolved = true;
+
+        vrgMaze[(vyCur + 1) * vzMax + vxCur] |= 1;
+
+        MarkTrail(vxCur, vyCur + 1);
+
+        movetext.innerText = "Bitirmek İçin Yaptığınız Hareket: ";
+
+        alert("TEBRİKLER!");
+
+      }
+
+    }
+
+  }
+
+}
+
+
+
+function MouseOverCell() {
+
+  var x, y;
+
+
+
+  x = this.cellIndex; y = this.parentNode.rowIndex;
+
+  if (Math.abs(x - vxCur) + Math.abs(y - vyCur) == 2)
+
+    MoveCell(x, y);
+
+}
+
+
+
+function document::onkeypress() {
+
+  var x, y, dir;
+
+
+
+  if (this.activeElement == mazesize)
+
+    return;
+
+  switch (event.keyCode) {
+
+  case 56 /*8*/: dir = 0; break;
+
+  case 52 /*4*/: dir = 1; break;
+
+  case 50 /*2*/: case 53/*5*/: dir = 2; break;
+
+  case 54 /*6*/: dir = 3; break;
+
+  case 67 /*C*/: case 99/*c*/: CreateMaze(mazesize.value); return;
+
+  case 84 /*T*/: case 116/*t*/: GotoStart(); return;
+
+  case 83 /*S*/: case 115/*s*/: SolveMaze(); return;
+
+  default: return;
+
+  }
+
+  x = vxCur + vrgxDir[dir] * 2; y = vyCur + vrgyDir[dir] * 2;
+
+  if (x < 0 || y < 0 || x >= vzMax || y >= vzMax)
+
+    return;
+
+  MoveCell(x, y);
+
+}
+
+
+
+function GotoStart() {
+
+  if (vxCur == vxStart && vyCur == 1) {
+
+    alert("You are already at the start of the Maze.");
+
+    return;
+
+  }
+
+  MarkTrail(vxCur, vyCur);
+
+  vxCur = vxStart; vyCur = 1;
+
+  otable.rows(vyCur).cells(vxCur).bgColor = colorCur;
+
+}
+
+
+
+function DirDeadEnd(x, y) {
+
+  var cdir = 0, dir, dirSav, t;
+
+
+
+  for (dir = 0; dir < 4; dir++) {
+
+    t = vrgMaze[(y + vrgyDir[dir]) * vzMax + (x + vrgxDir[dir])];
+
+    if (t == 0 || t == 1) {
+
+      cdir++;
+
+      dirSav = dir;
+
+    }
+
+  }
+
+  if (cdir != 1)
+
+    dirSav = -1;
+
+  return dirSav;
+
+}
+
+
+
+function SolveMaze() {
+
+  var x1, y1, x2, y2, n, dir;
+
+
+
+  if (vfSolution) {
+
+    for (y1 = 0; y1 < vzMax; y1++) {
+
+      for (x1 = 0; x1 < vzMax; x1++) {
+
+        n = vrgMaze[y1 * vzMax + x1];
+
+        if (n < 0)
+
+          continue;
+
+        if (n & 2) {
+
+          otable.rows(y1).cells(x1).bgColor = n & 1 ? colorTrail : "";
+
+          vrgMaze[y1 * vzMax + x1] = n ^ 2;
+
+        }
+
+      }
+
+    }
+
+  } else {
+
+
+
+      for (y1 = 1; y1 < vzMax; y1 += 2) {
+
+      for (x1 = 1; x1 < vzMax; x1 += 2) {
+
+        dir = DirDeadEnd(x1, y1);
+
+        if (dir >= 0) {
+
+          x2 = x1; y2 = y1;
+
+          do {
+
+            vrgMaze[y2 * vzMax + x2] |= 2;
+
+            x2 += vrgxDir[dir]; y2 += vrgyDir[dir];
+
+            vrgMaze[y2 * vzMax + x2] |= 2;
+
+            x2 += vrgxDir[dir]; y2 += vrgyDir[dir];
+
+            dir = DirDeadEnd(x2, y2);
+
+          } while (dir >= 0);
+
+        }
+
+      }
+
+    }
+
+
+
+      for (y1 = 0; y1 < vzMax; y1++) {
+
+      for (x1 = 0; x1 < vzMax; x1++) {
+
+        n = vrgMaze[y1 * vzMax + x1];
+
+        if (n < 0)
+
+          continue;
+
+        else if (n == 0)
+
+          otable.rows(y1).cells(x1).bgColor = colorSolve;
+
+        else if (n == 1)
+
+          otable.rows(y1).cells(x1).bgColor = colorSolveTrail;
+
+        vrgMaze[y1 * vzMax + x1] ^= 2;
+
+      }
+
+    }
+
+  }
+
+  otable.rows(vyCur).cells(vxCur).bgColor = colorCur;
+
+  vfSolution = !vfSolution;
+
+}
+
+</SCRIPT>
+
+
+
+<P>Karışık Yollar  Büyüklüğü&nbsp;
+
+  <INPUT maxLength=3 size=3 value=15 name=mazesize><BUTTON 
+
+onclick=CreateMaze(mazesize.value)>Yeni Oyun</BUTTON>&nbsp;<BUTTON 
+
+onclick=SolveMaze()>Çözüm</BUTTON></P>
+
+Sağ= 6&nbsp;&nbsp; Sol= 4&nbsp;&nbsp; Yukarı= 8&nbsp;&nbsp; Aşağı= 5
+
+</CENTER>
+
+</td>
+
+</tr>
+
+</table>
+
+</BODY>
+
+</HTML>
+
+</BODY></HTML>
+

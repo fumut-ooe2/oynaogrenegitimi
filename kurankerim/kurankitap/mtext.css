@@ -1,0 +1,223 @@
+
+body {
+	background-color:#7B869A;
+	margin-top:10;
+
+}
+
+.indextablesol {
+background-color:#F9F6FF;
+}
+.solback {
+background-color:#F9F6FF;
+}
+.solmenuback {
+background-color:#fcfcfc;
+}
+.solmenutop {
+background-image:url(images/solust.jpg);
+}
+.solmenutop2 {
+background-image:url(images/solust.jpg);
+background-color:#F4CCFF;
+}
+
+.solmenuara {
+background-color:#d34e03;
+}
+.solmenudoviz {
+background-color:#f0e8c1;
+}
+
+
+.indextablesag {
+background-color:#fcfcfc;
+}
+.sagback {
+background-color:#ECE7EF;
+}
+.sagmenuback {
+background-color:#efe7c2;
+}
+.sagmenutop {
+background-image:url(images/solust.jpg);
+}
+.sagmenuara {
+background-color:#d34e03;
+}
+.sagmenuyazar {
+background-color:#E5E5E5;
+}
+
+.indextableust {
+background-color:#FCFEFC;
+}
+.indextablealt {
+background-color:#FCFEFC;
+}
+
+
+.stylemini {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 6px;
+}
+.style0 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 10px;
+}
+.style1 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+}
+.style11 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 11px;
+}
+.style12 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+}
+.style12detay {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+}
+.style12b {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	text-decoration:none;
+	color:#000000;
+}
+.style12beyaz {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	text-decoration:none;
+	color:#FFFFFF;
+}
+.style1red {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FF0000;
+}
+.style1blue {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	text-decoration:none;	
+	color:#003366;
+}
+.style13 {
+font-family: Tahoma, Arial, Verdana;
+	font-size: 18;
+	text-decoration:none;		
+	color: #CC0099;
+	font-weight:bold;
+}
+.style2 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FFFFFF;	
+}
+.style3 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 16px;
+	color:#000000;	
+}
+.style4 {
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 10px;
+	color:#000000;	
+}
+
+.style5 {color: #CC0000}
+
+.linkstyle {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#000000;
+}
+
+.linkstylered {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FF0000;
+}
+
+.linkstyle11 {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 11px;
+	color:#000000;
+}
+
+.linkover {
+text-decoration:underline;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#000000;
+}
+.linkstylebeyaz {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FFFFFF;
+}
+.linkstyle10 {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 10px;
+	color:#000000;
+}
+.linkstyle10beyaz {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 10px;
+	color:#FFFFFF;
+}
+.linkstyle11beyaz {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 11px;
+	color:#FFFFFF;
+}
+.linkstylered {
+text-decoration:none;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FFFFFF;
+}
+.linkoverbeyaz {
+text-decoration:underline;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FFFFFF;
+}
+.linkoverred {
+text-decoration:underline;
+	font-family: Tahoma, Arial, Verdana;
+	font-size: 12px;
+	color:#FFFFFF;
+}
+
+.stylebigred {
+	color:#CC0000;
+	font-size: 24px;
+	font-weight: bold;
+}
+
+.baslikbeyaz {
+text-decoration:none;
+	font-family:Monotype Corsiva, Tahoma, Arial, Verdana;
+	border-color:#FFFFCC;
+	font-size: 90px;
+	color:#FFFFFF;
+}
+
+.gonder {  font-family: Tahoma, Verdana, Arial; font-size: 10px; font-style: italic; font-weight: bold; text-decoration: overline}
+
+.resim {
+border: 2px solid #CCCCCC;
+margin: 3px;
+}
+
+

@@ -1,4 +1,4 @@
-const API_BASE = "https://emushaf.net";
+const API_BASE = "https://ezanvakti.emushaf.net";
 const TURKIYE_ULKE_ID = "2"; // Türkiye'nin API'deki ülke kodu
 
 const sehirSelect = document.getElementById("sehirSelect");

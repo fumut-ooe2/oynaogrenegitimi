@@ -50,7 +50,7 @@ document.getElementById("hesaplaBtn").onclick=function(){
 };
 vakitGetir("Istanbul");
 
-const sergiler=[['ooe/o-ayasofya.jpg', 'Ayasofya Camii'], ['ooe/o-edirnesel2.jpg', 'Edirne Selimiye Camii'], ['ooe/o-bursaulucamii.jpg', 'Bursa Ulu Camii'], ['ooe/o-fatihcami.jpg', 'Fatih Camii'], ['ooe/o-topksaray.jpg', 'Topkapı Sarayı'], ['ooe/o-kizkuleuzerinden.jpg', 'Kız Kulesi'], ['ooe/o-beysehircami.jpg', 'Beyşehir Eşrefoğlu Camii'], ['ooe/o-cifteminare.jpg', 'Erzurum Çifte Minareli Medrese'], ['ooe/panorama.jpg', 'Panoramik Manzara']];
+const sergiler=[["indir/ebru.png", "Geleneksel Türk Ebru Sanatı"], ["degisik/kaybolanmeslekler.jpg", "Kaybolan Tarihi Mesleklerimiz"], ["degisik/sobalidolmus.jpg", "Nostaljik Sobalı Dolmuş"], ["indir/arkaplan-bim-belediye/bbparkdrsahmet.jpg", "Dr. Sadık Ahmet Parkı"], ["kutuphane/salihevlat.jpg", "Kütüphane ve İlim Hazinesi"], ["kurankerim/hutbeberatkurtulus.jpg", "Berat ve Kurtuluş Gecesi"], ["indir/Oyna Öğren Eğitimi.png", "Oyna Öğren Eğitimi Özel"]];
 let sIdx=0;
 function sergiDegis(y){
   sIdx=(sIdx+y+sergiler.length)%sergiler.length;

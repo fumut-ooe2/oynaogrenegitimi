@@ -1,61 +1,149 @@
-// BAĞIMSIZ DİYANET NAMAZ VAKİTLERİ MODÜLÜ
-let aktifSehir="Istanbul",aktifUlke="Turkey";
-const kutu=document.getElementById("diyanet-vakit-kutusu");
-const SUNUCU=["https://api","aladhan","com/v1/"].join(".");
+const API_BASE = "https://emushaf.net";
+const TURKIYE_ULKE_ID = "2"; // Türkiye'nin API'deki ülke kodu
 
-function vakitGetir(s,u="Turkey"){
-  aktifSehir=s;aktifUlke=u;
-  kutu.innerHTML="<b>"+s+"</b> vakitleri alınıyor...";
-  fetch(SUNUCU+"timingsByCity?city="+encodeURIComponent(s)+"&country="+encodeURIComponent(u)+"&method=13")
-    .then(r=>r.json())
-    .then(dt=>{
-      if(dt&&dt.data&&dt.data.timings){
-        const t=dt.data.timings;
-        kutu.innerHTML="<b>"+s.toUpperCase()+" ("+dt.data.date.readable+") Diyanet Vakitleri:</b><br>"+
-          "<span class='vakit-item'><b>İmsak:</b> "+t.Fajr+"</span>"+
-          "<span class='vakit-item'><b>Güneş:</b> "+t.Sunrise+"</span>"+
-          "<span class='vakit-item'><b>Öğle:</b> "+t.Dhuhr+"</span>"+
-          "<span class='vakit-item'><b>İkindi:</b> "+t.Asr+"</span>"+
-          "<span class='vakit-item'><b>Akşam:</b> "+t.Maghrib+"</span>"+
-          "<span class='vakit-item'><b>Yatsı:</b> "+t.Isha+"</span>";
-      }
-    }).catch(()=>{kutu.innerHTML="Vakitler şu an güncellenemedi. Lütfen sayfayı yenileyin.";});
-}
+const sehirSelect = document.getElementById("sehirSelect");
+const ilceSelect = document.getElementById("ilceSelect");
+const vakitlerTablosu = document.getElementById("vakitlerTablosu");
+const vakitlerBody = document.getElementById("vakitlerBody");
+const durumMesaji = document.getElementById("durumMesaji");
 
-function cokluGunGetir(gs){
-  const b=gs===7?"Haftalık":"Aylık",sm=new Date();
-  kutu.innerHTML="<b>"+aktifSehir+"</b> "+b+" takvim hazırlanıyor...";
-  fetch(SUNUCU+"calendarByCity/"+sm.getFullYear()+"/"+(sm.getMonth()+1)+"?city="+encodeURIComponent(aktifSehir)+"&country="+encodeURIComponent(aktifUlke)+"&method=13")
-    .then(r=>r.json())
-    .then(dt=>{
-      if(dt&&dt.data&&Array.isArray(dt.data)){
-        let l=dt.data;
-        if(gs===7){
-          const bg=sm.getDate(),ix=l.findIndex(x=>parseInt(x.date.gregorian.day,10)>=bg);
-          l=ix!==-1?l.slice(ix,ix+7):l.slice(0,7);
+// Sayfa yüklendiğinde şehirleri getir
+document.addEventListener("DOMContentLoaded", () => {
+    sehirleriGetir();
+});
+
+// 1. Türkiye'deki Şehirleri Getir
+async function sehirleriGetir() {
+    durumMesaji.textContent = "Şehirler yükleniyor...";
+    try {
+        const response = await fetch(`${API_BASE}/sehirler/${TURKIYE_ULKE_ID}`);
+        if (!response.ok) throw new Error("Şehir verisi alınamadı.");
+        
+        const sehirler = await response.json();
+        
+        sehirSelect.innerHTML = '<option value="">-- İl Seçiniz --</option>';
+        sehirler.forEach(sehir => {
+            const option = document.createElement("option");
+            option.value = sehir.SehirID;
+            option.textContent = sehir.SehirAdi;
+            sehirSelect.appendChild(option);
+        });
+
+        durumMesaji.textContent = "";
+
+        // Varsayılan olarak İstanbul'u (ID: 539) seç ve ilçelerini getir
+        sehirSelect.value = "539";
+        if (sehirSelect.value === "539") {
+            ilceleriGetir("539");
         }
-        let st=l.map(x=>{
-          const t=x.timings,z=v=>v.split(" ")[0];
-          return"<tr><td><b>"+x.date.readable+"</b></td><td>"+z(t.Fajr)+"</td><td>"+z(t.Sunrise)+"</td><td>"+z(t.Dhuhr)+"</td><td>"+z(t.Asr)+"</td><td>"+z(t.Maghrib)+"</td><td>"+z(t.Isha)+"</td></tr>";
-        }).join("");
-        kutu.innerHTML="<div style='display:flex;justify-content:space-between'><b>"+aktifSehir.toUpperCase()+" "+b+" İmsakiye</b><button onclick='vakitGetir(aktifSehir,aktifUlke)' style='background:#d9534f;color:#fff;border:none;padding:2px 8px;border-radius:4px;cursor:pointer'>Kapat</button></div><div style='max-height:240px;overflow-y:auto'><table id='aylik-tablo'><tr><th>Tarih</th><th>İmsak</th><th>Güneş</th><th>Öğle</th><th>İkindi</th><th>Akşam</th><th>Yatsı</th></tr>"+st+"</table></div>";
-      }
-    });
+    } catch (error) {
+        durumMesaji.textContent = "Hata: Şehir listesi yüklenirken bir sorun oluştu.";
+        console.error(error);
+    }
 }
 
-document.getElementById("sehirSec").onchange=function(){vakitGetir(this.value)};
-document.getElementById("hesaplaBtn").onclick=function(){
-  const s=document.getElementById("sehirSec").value,p=document.querySelector('input[name="periyot"]:checked').value;
-  if(p==="hafta")cokluGunGetir(7);else if(p==="ay")cokluGunGetir(30);else vakitGetir(s);
-};
-vakitGetir("Istanbul");
+// Şehir değiştiğinde ilçeleri getir
+sehirSelect.addEventListener("change", (e) => {
+    const sehirId = e.target.value;
+    vakitlerTablosu.style.display = "none";
+    
+    if (sehirId) {
+        ilceleriGetir(sehirId);
+    } else {
+        ilceSelect.innerHTML = '<option value="">Önce il seçiniz</option>';
+        ilceSelect.disabled = true;
+    }
+});
 
-const sergiler=[['ooe/o-ayasofya.jpg', 'Ayasofya Camii'], ['ooe/o-edirnesel2.jpg', 'Edirne Selimiye Camii'], ['ooe/o-bursaulucamii.jpg', 'Bursa Ulu Camii'], ['ooe/o-fatihcami.jpg', 'Fatih Camii'], ['ooe/o-topksaray.jpg', 'Topkapı Sarayı'], ['ooe/o-kizkuleuzerinden.jpg', 'Kız Kulesi'], ['ooe/o-beysehircami.jpg', 'Beyşehir Eşrefoğlu Camii'], ['ooe/o-cifteminare.jpg', 'Erzurum Çifte Minareli Medrese'], ['ooe/panorama.jpg', 'Panoramik Manzara']];
-let sIdx=0;
-function sergiDegis(y){
-  sIdx=(sIdx+y+sergiler.length)%sergiler.length;
-  const img=document.getElementById("sergi-img"),bsl=document.getElementById("sergi-baslik");
-  if(img&&bsl){img.src=sergiler[sIdx][0];bsl.textContent=sergiler[sIdx][1];}
+// 2. Seçilen Şehrin İlçelerini Getir
+async function ilceleriGetir(sehirId) {
+    ilceSelect.innerHTML = '<option value="">Yükleniyor...</option>';
+    ilceSelect.disabled = true;
+    durumMesaji.textContent = "İlçeler yükleniyor...";
+
+    try {
+        const response = await fetch(`${API_BASE}/ilceler/${sehirId}`);
+        if (!response.ok) throw new Error("İlçe verisi alınamadı.");
+        
+        const ilceler = await response.json();
+        
+        ilceSelect.innerHTML = '<option value="">-- İlçe Seçiniz --</option>';
+        ilceler.forEach(ilce => {
+            const option = document.createElement("option");
+            option.value = ilce.IlceID;
+            option.textContent = ilce.IlceAdi;
+            ilceSelect.appendChild(option);
+        });
+        
+        ilceSelect.disabled = false;
+        durumMesaji.textContent = "";
+
+        // Eğer İstanbul seçiliyse varsayılan olarak İstanbul merkez ilçesini (9541) yükle
+        if (sehirId === "539") {
+            ilceSelect.value = "9541";
+            if (ilceSelect.value === "9541") {
+                vakitleriGetir("9541");
+            }
+        }
+    } catch (error) {
+        durumMesaji.textContent = "Hata: İlçeler yüklenirken bir sorun oluştu.";
+        console.error(error);
+    }
 }
-window.sergiDegis=sergiDegis;
-setInterval(()=>sergiDegis(1),5000);
+
+// İlçe değiştiğinde namaz vakitlerini getir
+ilceSelect.addEventListener("change", (e) => {
+    const ilceId = e.target.value;
+    if (ilceId) {
+        vakitleriGetir(ilceId);
+    } else {
+        vakitlerTablosu.style.display = "none";
+    }
+});
+
+// 3. Seçilen İlçenin Namaz Vakitlerini Getir ve Tabloya Yazdır
+async function vakitleriGetir(ilceId) {
+    durumMesaji.textContent = "Namaz vakitleri yükleniyor...";
+    vakitlerTablosu.style.display = "none";
+
+    try {
+        const response = await fetch(`${API_BASE}/vakitler/${ilceId}`);
+        if (!response.ok) throw new Error("Vakit verisi alınamadı.");
+        
+        const vakitler = await response.json();
+        vakitlerBody.innerHTML = "";
+
+        // Bugünün tarihini GG.AA.YYYY formatında al (Satırı vurgulamak için)
+        const bugun = new Date();
+        const gun = String(bugun.getDate()).padStart(2, '0');
+        const ay = String(bugun.getMonth() + 1).padStart(2, '0');
+        const yil = bugun.getFullYear();
+        const bugunStr = `${gun}.${ay}.${yil}`;
+
+        vakitler.forEach(vakit => {
+            const tr = document.createElement("tr");
+            
+            // Bugünün satırını belirginleştir
+            if (vakit.MiladiTarihKisa === bugunStr) {
+                tr.classList.add("today");
+            }
+
+            tr.innerHTML = `
+                <td>${vakit.MiladiTarihKisa}</td>
+                <td>${vakit.Imsak}</td>
+                <td>${vakit.Gunes}</td>
+                <td>${vakit.Ogle}</td>
+                <td>${vakit.Ikindi}</td>
+                <td>${vakit.Aksam}</td>
+                <td>${vakit.Yatsi}</td>
+            `;
+            vakitlerBody.appendChild(tr);
+        });
+
+        durumMesaji.textContent = "";
+        vakitlerTablosu.style.display = "table";
+    } catch (error) {
+        durumMesaji.textContent = "Hata: Namaz vakitleri alınırken bir sorun oluştu.";
+        console.error(error);
+    }
+}

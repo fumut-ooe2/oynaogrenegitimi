@@ -50,7 +50,7 @@ document.getElementById("hesaplaBtn").onclick=function(){
 };
 vakitGetir("Istanbul");
 
-const sergiler=[["indir/ebru.png", "Geleneksel Türk Ebru Sanatı"], ["degisik/kaybolanmeslekler.jpg", "Kaybolan Tarihi Mesleklerimiz"], ["degisik/sobalidolmus.jpg", "Nostaljik Sobalı Dolmuş"], ["indir/arkaplan-bim-belediye/bbparkdrsahmet.jpg", "Dr. Sadık Ahmet Parkı"], ["kutuphane/salihevlat.jpg", "Kütüphane ve İlim Hazinesi"], ["kurankerim/hutbeberatkurtulus.jpg", "Berat ve Kurtuluş Gecesi"], ["indir/Oyna Öğren Eğitimi.png", "Oyna Öğren Eğitimi Özel"]];
+const sergiler=[["indir/ebru.png", "Geleneksel Türk Ebru Sanatı"], ["degisik/sobalidolmus.jpg", "Nostaljik Sobalı Dolmuş"], ["indir/arkaplan-bim-belediye/bbparkdrsahmet.jpg", "Dr. Sadık Ahmet Parkı"], ["indir/arkaplan-bim-belediye/cimen.jpg", "Doğa ve Yeşil Manzara"], ["kutuphane/salihevlat.jpg", "Kütüphane ve İlim Hazinesi"], ["indir/Oyna Öğren Eğitimi.png", "Oyna Öğren Eğitimi Özel"]];
 let sIdx=0;
 function sergiDegis(y){
   sIdx=(sIdx+y+sergiler.length)%sergiler.length;

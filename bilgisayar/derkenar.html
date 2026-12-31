@@ -1,0 +1,203 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+
+       "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes"><script src="../ruffle/ruffle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 6px; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; }
+  table { max-width: 100% !important; }
+  @media (max-width: 768px) {
+    table, tbody, tr, td { display: block !important; width: 100% !important; text-align: center !important; }
+    td { padding: 4px 0 !important; }
+  }
+</style>
+
+
+
+  	<title>Oyna Öğren Eğitimi</title>
+
+  	<style type="text/css">
+
+		body{
+
+			margin: 0;
+
+			padding: 0;
+
+			background: #212121;
+
+			font: 11px "Lucida Grande", "Trebuchet MS", Verdana, sans-serif;
+
+			color: #555;
+
+			text-align: center;
+
+		}
+
+		a{color: #666; text-decoration: none;border-bottom: 1px dotted #666; line-height: 18px;}
+
+		a:hover{color: #fff; border-color: #fff;}
+
+		form{
+
+			width: 350px;
+
+			height: 320px;
+
+			margin: 40px auto 60px;
+
+			padding: 0;
+
+			background: #ffef4d url(sticky.gif) no-repeat;
+
+			text-align: center;
+
+		}
+
+
+
+		textarea{
+
+			width: 250px;
+
+			height: 250px;
+
+			margin: 50px 23px 50px;
+
+			padding: 0;
+
+			border: 0;
+
+			overflow: hidden;
+
+			background: transparent;
+
+			font: bold 24px Helvetica, Arial, Verdana, sans-serif;
+
+			font: italic 24px Georgia, Times, serif;
+
+			line-height: 28px;
+
+			letter-spacing: -1px;
+
+			text-align: center;
+
+			outline-style: none;
+
+		    resize: none;
+
+			white-space: pre;
+
+		}
+
+.style2 {
+
+	font-style: italic;
+
+	font-size: 24px;
+
+	color: #CCCCCC;
+
+}
+
+    .style3 {color: #CCCCCC}
+
+    </style>
+
+ 	<meta http-equiv="content-type" content="text/html;charset="utf-8" />
+
+	<meta name="description" content="A sticky note for your web browser." />
+
+	<meta name="keywords" content="sticky screen,stickyscreen,undistraction,note to self,stickies,sticky note,browser homepage,productivity" />
+
+
+
+<style id="ooe-mobil-uyum">html,body{max-width:100%;overflow-x:hidden}ruffle-player,object,embed,iframe,canvas{max-width:100%!important}@media(max-width:768px){h1,[style*="letter-spacing"]{letter-spacing:2px!important;font-size:clamp(17px,4.8vw,26px)!important;word-break:break-word}ruffle-player,object,embed{width:100%!important;height:auto!important;min-height:270px!important}}</style></head>
+
+<body onload="document.sticky.note.value = getCookie('notetoself'); document.title = getCookie('notetoself');">
+
+
+
+	  <script language="JavaScript"><!--
+
+		function setCookie(name, value, expires) {
+
+		document.cookie = name + "=" + escape(value) + "; path=/" + ((expires == null) ? "" : "; expires=" + expires.toGMTString());
+
+		}
+
+
+
+		function getCookie(name) {
+
+			var cname = name + "=";               
+
+			var dc = document.cookie;
+
+
+
+		    if (dc.length > 0) {              
+
+				begin = dc.indexOf(cname);       
+
+					if (begin != -1) {           
+
+					begin += cname.length;       
+
+					end = dc.indexOf(";", begin);
+
+						if (end == -1) end = dc.length;
+
+						return unescape(dc.substring(begin, end));
+
+					} 
+
+				}
+
+			document.sticky.note.focus();
+
+			return "1. Oyna Öğren Eğitimi.\n2. Derkenarını Yaz.\n3. Sonra Bak!";
+
+		}
+
+
+
+		var exp = new Date();                                   // make new date object
+
+		exp.setTime(exp.getTime() + (1000 * 60 * 60 * 24 * 365)); // set it 30 days ahead
+
+		//-->
+
+	</script>
+
+<object classid="clsid:D27CDB6E-AE6D-11cf-96B8-444553540000" codebase="http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab#version=6,0,29,0" width="400" height="70">
+
+        <param name="movie" value="../ooe/ooe2.swf" />
+
+        <param name="quality" value="high" />
+
+        <embed src="../ooe/ooe2.swf" quality="high" pluginspage="http://www.macromedia.com/go/getflashplayer" type="application/x-shockwave-flash" width="400" height="70"></embed>
+
+</object>
+
+	<p class="style2 style3">Derkenar</p>
+
+	<form name="sticky">
+
+		<textarea name="note" onkeyup="setCookie('notetoself',this.value, exp); document.title = this.value;" spellcheck="false"></textarea>
+
+	</form>
+
+	<p><img src="../ooe/mum.gif" width="48" height="64" /></p>
+
+<script src="../kisisel_kisayol.js?v=31"></script></body>
+
+</html>
+

@@ -2,13 +2,21 @@ function ooeKisayolBaslat(){
 var KEY="ooe_kisisel_3_kisayol";
 function oku(){try{return JSON.parse(localStorage.getItem(KEY)||"[]");}catch(e){return [];}}
 function yaz(l){localStorage.setItem(KEY,JSON.stringify(l.slice(0,3)));}
-var ic=document.querySelector(".ooe-kayan-ic");
-if(ic){
-  var ana=ic.innerHTML,ks=oku();
-  if(ks.length){
-    var st="display:inline-block;margin:0 8px;padding:1px 9px;background:#fff8e1;border:1px solid #f59e0b;border-radius:4px;color:#78350f;font-weight:bold;text-decoration:none;font-size:11.5px;";
-    var ek=ks.map(function(x){return '<a href="'+x.u+'" style="'+st+'">\u2605 '+x.t+'</a>';}).join(' ');
-    ic.innerHTML=ek+' &nbsp;&nbsp;&bull;&nbsp;&nbsp; '+ana;
+var bar=document.querySelector(".duyuru-bar");
+if(bar){
+  var ks=oku();
+  if(ks.length && !document.getElementById("ooe-kisayol-serit")){
+    var kap=document.createElement("div");
+    kap.id="ooe-kisayol-serit";
+    kap.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:6px;";
+    ks.forEach(function(x){
+      var elA=document.createElement("a");
+      elA.href=x.u;
+      elA.textContent="\u2605 "+x.t;
+      elA.style.cssText="display:inline-block;padding:2px 9px;background:#ffffff;border:1px solid #f59e0b;border-radius:4px;color:#78350f;font-weight:bold;text-decoration:none;font-size:11.5px;box-shadow:0 1px 2px rgba(0,0,0,0.08);";
+      kap.appendChild(elA);
+    });
+    bar.insertBefore(kap,bar.firstChild);
   }
   return;
 }

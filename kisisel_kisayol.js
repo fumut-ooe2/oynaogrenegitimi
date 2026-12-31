@@ -14,7 +14,7 @@ if(bar){
       elA.href=x.u;
       elA.textContent="\u2605 "+x.t;
       elA.style.cssText="display:inline-block;padding:2px 9px;background:#ffffff;border:1px solid #f59e0b;border-radius:4px;color:#78350f;font-weight:bold;text-decoration:none;font-size:11.5px;box-shadow:0 1px 2px rgba(0,0,0,0.08);";
-      kap.appendChild(elA);
+      var kutu=document.createElement("span");kutu.style.cssText="display:inline-flex;align-items:center;background:#ffffff;border:1px solid #f59e0b;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,0.08);";elA.style.cssText="padding:2px 7px;color:#78350f;font-weight:bold;text-decoration:none;font-size:11.5px;";var sil=document.createElement("span");sil.textContent="×";sil.title="Kısayolu kaldır";sil.style.cssText="padding:1px 6px;color:#b52b27;font-weight:bold;cursor:pointer;border-left:1px solid #fde68a;font-size:12px;";sil.onclick=function(){var nl=oku().filter(function(item){return item.u!==x.u;});yaz(nl);kutu.remove();if(!nl.length)kap.remove();};kutu.appendChild(elA);kutu.appendChild(sil);kap.appendChild(kutu);
     });
     bar.insertBefore(kap,bar.firstChild);
   }

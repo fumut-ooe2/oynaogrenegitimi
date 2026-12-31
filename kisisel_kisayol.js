@@ -12,7 +12,7 @@ if(ic){
   return;
 }
 var yol=window.location.href;
-var baslik=(document.title||"Favori Sayfa").replace(/Oyna Öğren Eğitimi\s*[-:|]?\s*/i,"").trim()||"Kayıtlı Sayfa";
+var ham=(document.title||"Favori Sayfa").replace(/Oyna Öğren Eğitimi\s*[-:|]?\s*/i,"").replace(/\.swf\.html$/i,"").replace(/\.(swf|html|htm)$/i,"").replace(/[-_]+/g," ").trim()||"Kayıtlı Sayfa"; var baslik=ham.charAt(0).toUpperCase()+ham.slice(1);
 var btn=document.createElement("button");
 btn.type="button";
 function durumGuncelle(){

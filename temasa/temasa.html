@@ -1,0 +1,1791 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+"http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<title>Oyna Öğren Eğitimi</title>
+<meta http-equiv="Içerik-Tip" content="text/html; charset=iso-8859-9">
+<script language="JavaScript"><!-- 
+function pencere(dosya,en,boy) {
+txt="width="+en+",height="+boy+",scrollbars=no,resizable=no,status=no,dependent=no";
+var pencere=window.open(dosya,"OOEPop",txt);
+}
+//-->
+</script>
+<style type="text/css">
+<!--
+body,td,th {
+	font-family: Tahoma, Verdana, Arial;
+	/*color:#003366;*/
+	color:#003333;
+}
+.style3 {
+	color: #FF0066;
+	font-size: 36px;
+}
+.style5 {font-size: 10px}
+.style10 {font-size: 42px}
+.style14 {font-size: 14px}
+.style20 {
+	color: #FFFFFF;
+	font-size: 1px;
+}
+.style24 {
+	font-size: 12px;
+	color: #003333;
+}
+.style55 {color: #0000FF}
+.style58 {
+	color: #330000;
+	font-style: italic;
+	font-weight: bold;
+}
+.style59 {color: #003333}
+.style61 {color: #993300}
+.style62 {font-size: 11px}
+-->
+</style>
+<base target="_blank">
+</head>
+
+<body>
+<script type="text/javascript" src="../oyunlar/php/wz_tooltip.js"></script>
+<iframe src="php/gnlsayac.php" width="0" frameborder="0" height="0"></iframe>
+<table width="99%"  border="0" align="center" cellpadding="2" cellspacing="2">
+  <tr>
+    <td colspan="6"><div align="center">B&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;S&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;R&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;H&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;M</div></td>
+  </tr>
+  <tr>
+    <td colspan="6"><table width="100%"  border="0" cellpadding="0" cellspacing="0" bordercolor="#000000">
+      <tr>
+        <td width="38"><a href="../index.html"><img src="../ooe/mum.JPG" width="38" height="70" border="0"></a></td>
+        <td><div align="center" class="style10"> O&nbsp;&nbsp;y&nbsp;&nbsp;n&nbsp;&nbsp;a&nbsp;&nbsp;&nbsp;&nbsp;Ö&nbsp;&nbsp;ğ&nbsp;&nbsp;r&nbsp;&nbsp;e&nbsp;&nbsp;n&nbsp;&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;ğ&nbsp;&nbsp;i&nbsp;&nbsp;t&nbsp;&nbsp;i&nbsp;&nbsp;m&nbsp;&nbsp;i</div>          <div align="center"></div></td>
+        <td width="38"><a href="../index.html"><img src="../ooe/mum.JPG" width="38" height="70" border="0"></a></td>
+      </tr>
+      <tr>
+        <td height="25" colspan="3"><div align="center"><strong>H&nbsp;&nbsp;&nbsp;&nbsp;O&nbsp;&nbsp;&nbsp;&nbsp;Ş&nbsp;&nbsp;&nbsp;&nbsp;G&nbsp;&nbsp;&nbsp;&nbsp;E&nbsp;&nbsp;&nbsp;&nbsp;L&nbsp;&nbsp;&nbsp;&nbsp;D&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;N&nbsp;&nbsp;&nbsp;&nbsp;İ&nbsp;&nbsp;&nbsp;&nbsp;Z</strong></div></td>
+        </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td colspan="6">
+		<!-- NAMAZ VAKİTLERİ BAŞLA  -->
+<form method="post" action="http://www.diyanet.gov.tr/turkish/namazvakti/vakithes_namazsonuc.asp" name="benimformum"> 
+  <p>
+    <Input Type="Hidden" Name="ulkeler" Value="TURKIYE" size="20">
+ <Input Type="Hidden" Name="ulk" Value="TURKIYE" size="20">
+</p>
+  <table align="center" border="0" cellpadding="1" cellspacing="1" hspace="0" vspace="0" width="99%">
+
+
+
+    <tbody>
+
+
+
+      <tr>
+
+
+
+        <td height="38"><b><font size="2"><big><big> 
+		
+		
+<script LANGUAGE="JavaScript">
+
+var Today=new Date();
+var CDay=Today.getDay();
+var CDate=Today.getDate();
+var CMonth=Today.getMonth()+1;
+var CYear=Today.getFullYear();  
+function DayTxt (DayNumber) {
+var Day=new Array();
+Day[0]="Pazar";
+Day[1]="Pazartesi";
+Day[2]="Salı";
+Day[3]="Çarşamba";
+Day[4]="Perşembe";
+Day[5]="Cuma";
+Day[6]="Cumartesi";
+return Day[DayNumber];
+}
+var DayName=DayTxt(CDay);
+function MonthTxt (MonthNumber) {
+var Month=new Array();
+Month[1]="Muharrem";
+Month[2]="Safer";
+Month[3]="Rabi I";
+Month[4]="Rabi II";
+Month[5]="Cumada I";
+Month[6]="Cumada II";
+Month[7]="Recep";
+Month[8]="Şaban";
+Month[9]="Ramazan";
+Month[10]="Şevval";
+Month[11]="Zilkade";
+Month[12]="Zilhicce";
+return Month[MonthNumber];
+}
+
+
+function intPart(floatNum){
+if (floatNum< -0.0000001){
+	 return Math.ceil(floatNum-0.0000001)
+	}
+return Math.floor(floatNum+0.0000001)	
+}
+var d=CDate;
+var m=CMonth;
+var y=CYear;
+var jd=intPart((1461*(y+4800+intPart((m-14)/12)))/4)+
+intPart((367*(m-2-12*(intPart((m-14)/12))))/12)-
+intPart( (3* (intPart(  (y+4900+intPart( (m-14)/12))/100)))/4)+d-32075;
+
+var l=jd-1948440+10632;
+n=intPart((l-1)/10631);
+l=l-10631*n+354;
+j=(intPart((10985-l)/5316))*(intPart((50*l)/17719))+(intPart(l/5670))*(intPart((43*l)/15238));
+l=l-(intPart((30-j)/15))*(intPart((17719*j)/50))-(intPart(j/16))*(intPart((15238*j)/43))+29;
+m=intPart((24*l)/709);
+d=l-intPart((709*m)/24);
+y=30*n+j-30;
+
+if(CMonth == 1)
+               month = "Ocak"
+
+      else if(CMonth ==2)
+               month = "Şubat"
+
+      else if(CMonth ==3)
+              month = "Mart"
+
+      else if(CMonth ==4)
+             month = "Nisan"
+
+      else if(CMonth ==5)
+               month = "Mayıs"
+
+      else if(CMonth ==6)
+               month = "Haziran"
+
+      else if(CMonth ==7)
+               month = "Temmuz"
+
+      else if(CMonth ==8)
+             month = "Ağustos"
+
+      else if(CMonth ==9)
+            month = "Eylül"
+
+      else if(CMonth ==10)
+           month = "Ekim"
+
+      else if(CMonth ==11)
+           month = "Kasım"
+
+      else if(CMonth ==12)
+           month = "Aralık"
+var MonthName=MonthTxt(m);
+document.write("<font size=1 color=#FF0000 >"+DayName+"</font><font size=1 >, "+CDate+" "+month+" "+CYear+" </font>");
+document.write("&nbsp;");
+document.write("<font size=1 color=#663366 >" + d+" "+MonthName+" "+y+" </font>");
+    </script>		
+		</big></big></font></b>
+
+
+        </td>
+        <td height="38"><b><font size="2"><big><big> </big></big> </font></b>
+           &nbsp;
+           <select name="sehirler" style="color: rgb(0, 102, 153); font-family: Verdana; font-size: 8pt; width:90px">
+            <option selected="selected" value="">Şehir Se&ccedil;iniz </option>
+            <option value='ADANA'>ADANA<option value='ADIYAMAN'>ADIYAMAN<option value='AFYON'>AFYON<option value='AGRI'>AGRI<option value='AKSARAY'>AKSARAY<option value='AMASYA'>AMASYA<option value='ANKARA'>ANKARA<option value='ANTALYA'>ANTALYA<option value='ARDAHAN'>ARDAHAN<option value='ARTVIN'>ARTVIN<option value='AYDIN'>AYDIN<option value='BALIKESIR'>BALIKESIR<option value='BARTIN'>BARTIN<option value='BATMAN'>BATMAN<option value='BAYBURT'>BAYBURT<option value='BILECIK'>BILECIK<option value='BINGOL'>BINGOL<option value='BITLIS'>BITLIS<option value='BOLU'>BOLU<option value='BURDUR'>BURDUR<option value='BURSA'>BURSA<option value='CANAKKALE'>CANAKKALE<option value='CANKIRI'>CANKIRI<option value='CORUM'>CORUM<option value='DENIZLI'>DENIZLI<option value='DIYARBAKIR'>DIYARBAKIR<option value='DUZCE'>DUZCE<option value='EDIRNE'>EDIRNE<option value='ELAZIG'>ELAZIG<option value='ERZINCAN'>ERZINCAN<option value='ERZURUM'>ERZURUM<option value='ESKISEHIR'>ESKISEHIR<option value='GAZIANTEP'>GAZIANTEP<option value='GIRESUN'>GIRESUN<option value='GUMUSHANE'>GUMUSHANE<option value='HAKKARI'>HAKKARI<option value='HATAY'>HATAY<option value='ICEL'>ICEL<option value='IGDIR'>IGDIR<option value='ISPARTA'>ISPARTA<option value='ISTANBUL' selected>ISTANBUL<option value='IZMIR'>IZMIR<option value='KAHRAMANMARAS'>KAHRAMANMARAS<option value='KARABUK'>KARABUK<option value='KARAMAN'>KARAMAN<option value='KARS'>KARS<option value='KASTAMONU'>KASTAMONU<option value='KAYSERI'>KAYSERI<option value='KILIS'>KILIS<option value='KIRIKKALE'>KIRIKKALE<option value='KIRKLARELI'>KIRKLARELI<option value='KIRSEHIR'>KIRSEHIR<option value='KOCAELI'>KOCAELI<option value='KONYA'>KONYA<option value='KUTAHYA'>KUTAHYA<option value='MALATYA'>MALATYA<option value='MANISA'>MANISA<option value='MARDIN'>MARDIN<option value='MUGLA'>MUGLA<option value='MUS'>MUS<option value='NEVSEHIR'>NEVSEHIR<option value='NIGDE'>NIGDE<option value='ORDU'>ORDU<option value='OSMANIYE'>OSMANIYE<option value='RIZE'>RIZE<option value='SAKARYA'>SAKARYA<option value='SAMSUN'>SAMSUN<option value='SANLIURFA'>SANLIURFA<option value='SIIRT'>SIIRT<option value='SINOP'>SINOP<option value='SIRNAK'>SIRNAK<option value='SIVAS'>SIVAS<option value='TEKIRDAG'>TEKIRDAG<option value='TOKAT'>TOKAT<option value='TRABZON'>TRABZON<option value='TUNCELI'>TUNCELI<option value='USAK'>USAK<option value='VAN'>VAN<option value='YALOVA'>YALOVA<option value='YOZGAT'>YOZGAT<option value='ZONGULDAK'>ZONGULDAK
+          </select> <input type="radio" value="GÜNLÜK" name="R1">
+          G&uuml;n
+          <input name="R1" value="HAFTALIK" type="radio">
+          Hafta
+          <input type="radio" name="R1" value="AYLIK" checked >
+          Ay
+          <input value="Hesapla" onClick="document.benimformum.submit()" name="buton" type="button">
+          &nbsp;&nbsp;<strong><em> &nbsp;N a m a z &nbsp;&nbsp;V a k i t l e r i </em></strong></td>
+        <td><div align="center"><input name="kd" type="button" id="k" value="Kudüs" onClick="window.open('http://www.diyanet.gov.tr/turkish/namazvakti/vakithes_namazsonucgunluk1.asp?sehirler=KUDUS&buton1=WEB+TAKV%DDM%DD&ulk=ISRAIL',null,'')" >
+          &nbsp;
+          <input name="md" type="button" id="k2" value="Medine" onClick="window.open('http://www.diyanet.gov.tr/turkish/namazvakti/vakithes_namazsonucgunluk1.asp?sehirler=MEDINE&buton1=WEB+TAKV%DDM%DD&ulk=SUUDI+ARABISTAN',null,'')"> 
+          &nbsp; 
+          <input name="mk" type="button" id="k3" value="Mekke" onClick="window.open('http://www.diyanet.gov.tr/turkish/namazvakti/vakithes_namazsonucgunluk1.asp?sehirler=MEKKE&buton1=WEB+TAKV%DDM%DD&ulk=SUUDI+ARABISTAN',null,'')"> 
+          </div></td>
+
+
+
+      </tr>
+
+
+
+    
+    
+    </tbody>
+  
+  
+  </table>
+
+
+
+</form>	
+		<!-- NAMAZ BİTİŞ -->
+	</td>
+  </tr>
+  <tr valign="middle">
+    <td colspan="6"><div align="center" class="style3"><strong><img src="../ooe/o-musiki.jpg" width="75" height="75" align="absmiddle"><span class="style55">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="style61">.....:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></span><span class="style61"><em>T&nbsp;E&nbsp;M&nbsp;A&nbsp;Ş&nbsp;A&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</em></span></strong><span class="style61"><strong>:.....&nbsp;</strong></span><span class="style55"><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong></span><strong><strong><img src="../ooe/o-musiki.jpg" width="75" height="75" align="absmiddle"></strong></strong></div></td>
+  </tr>
+  <tr valign="middle">
+    <td colspan="6"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong>&gt;&gt;&gt;</strong></div>
+        </div></td>
+        <td class="style62"><div align="center">
+          <div align="center"><span class="style15 style27"><strong><a href="../index.html" class="style49">Ana Sayfa</a></strong></span></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style47 style15 style27 ">
+            <div align="center"><a href="../kurankerim/kurankerim.html" class="style49"><strong>Kur'an-ı Kerim</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong><a href="../odev/odevler.html" class="style49">Ödev</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style49 style15 style27 ">
+            <div align="center"><strong><a href="../oyunlar/oyunlar1.html">Oyun</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong><a href="../ceptlf/ceptelefon.html">Cep Telefon</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong><a href="../saka/saka.html">Şaka</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong><a href="../kisgeceleri/kisgeceleri.html">Kış Geceleri</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><strong><a href="../bilgisayar/bilgisayar.html">Bilgisayar</a></strong></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><a href="temasa.html"><strong>Temasa</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><a href="../anlati/anlati.html"><strong>Anlatı</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><a href="../ders/ders.html"><strong>Ders</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><a href="../3boyutlu/3boyutlu.html"><strong>3 Boyutlu</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center" class="style15 style27 ">
+            <div align="center"><a href="../kutuphane/kutuphane.html"><strong>Kütüphane</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center">
+          <div align="center"><a href="../bilgilendirme/bilgilendirme.html" class="style15 style27"><strong>Bilgilendirme</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center">
+          <div align="center"><a href="../degisik/degisik.html" class="style15 style27"><strong>Değişik</strong></a></div>
+        </div></td>
+        <td class="style62"><div align="center">
+          <div align="center"><span class="style27">&lt;&lt;&lt;</span></div>
+        </div></td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td width="16%" valign="top"><div align="center">
+      <table width="100%"  border="0" cellspacing="2" cellpadding="2">
+          <tr>
+            <td><div align="left">&nbsp;</div>            </td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-goruntu.png" width="48" height="44"></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-tanis.jpg" width="79" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="tanis.WMV">Tanışalım</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-look.jpg" width="79" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="look.wmv">I look</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-hasbirabbi.jpg" width="111" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="hasbi.wmv">Hasbi Rabbi</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-mustanl.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="mustanl.wmv">Mustafa Anlatıyor</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-cizme.jpg" width="90" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="cizme.WMV">Çizme</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-dedemhadis.jpg" width="108" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="hadisler_1.wmv">Dedem Hadis 1</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-dedemhadis2.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="hadisler_2.wmv">Dedem Hadis 2</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-dedemhadis3.jpg" width="88" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="hadisler_3.wmv">Dedem Hadis 3</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-seccadem.jpg" width="91" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="seccadem.mpg">Seccadem Kumlardı</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-gunler.jpg" width="75" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="gunlerne.mpg">Günler Ne Günlerdi</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-ezanim.jpg" width="111" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="ezanim.wmv">Ezanım</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-sevdimseni.jpg" width="118" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="sevdimseni.WMV">Sevdim Seni</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-bizimyavu.jpg" width="90" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="bizimyavru.mpg">Bizim Yavrular</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-tusunami.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="tutsunami.wmv">Tutsunami</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-seyfullah.jpg" width="75" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="Ji-Kitaba-Quran.wmv">Ji-Kitaba-Quran</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-tebessumcu-recepdemirkaynak.jpg" width="80" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="tebessumcu-recepdemirkaynak.wmv">Tebessümcü</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-parduscuk.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="parduscuk.mp4">Parduscuk</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-aksemseddinhazretleri.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="aksemseddinhazretleri.wmv">Akşemseddin Hazretleri </a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td><div align="center"><img src="../ooe/o-odost.jpg" width="100" height="75"></div></td>
+          </tr>
+          <tr>
+            <td><div align="center"><a href="olmadidost.WMV">Olmadı Dost</a></div></td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+          <tr>
+            <td>&nbsp;</td>
+          </tr>
+        </table>
+    </div></td>
+    <td width="16%" valign="top"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="left">&nbsp;</div>          </td></tr>
+      <tr>
+        <td><div align="center"><em><strong>G ö r ü n t ü l ü</strong></em></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-italyanbebe.jpg" width="94" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="italyanbebe.flv">İtalyan Bebe</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-tuva.jpg" width="94" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="tuva.flv">Tuva</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-kemiksar.jpg" width="86" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kemik.WMV">Kemiklerin Sarılması</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-dersal.jpg" width="103" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="dersal.WMV">Ders Alalım</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-esma.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="esma.wmv">Esma</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-ashkehf.jpg" width="95" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ashkehf.WMV">Ashab-ı Kehf</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-gozyasi.jpg" width="76" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="gozyasi.wmv">Göz Yaşı Geceleri</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-ahilik.jpg" width="107" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ahilik.WMV">Ahilik</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-kilbeneynamaz.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kilbeninamz.wmv">Kıl Beni Ey Namaz</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-kardestir.jpg" width="88" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kardestir.WMV">Kardeştir</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-ceylanlar.jpg" width="106" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ceylanlar.wmv">Ceylanlar</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-salavat.jpg" width="96" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="salavat.wmv">Salavat</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-parola.jpg" width="102" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="parola.flv">Parola</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-topksaray.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="topkapisaray.wmv">Topkapı Sarayı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-vedahutbe.jpg" width="97" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="vedahut.WMV">Veda Hutbesi</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-cocukveistilaci.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="cocukveistilaci.wmv">Çocuk ve İstilaci</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-elifinsozu.jpg" width="94" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="elifinsozu.wmv">Elifin Sözü</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-affet.PNG" width="116" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="AfFET.mp4">A f F E T </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-bizoldiri.PNG" width="116" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="bizbirolur.mp4">Biz Bir Ölür Bir Diriliriz</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-bizkuranhadim.PNG" width="150" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="bizkuranhadim.mp4">Biz Kur'an'ın Hadimleri</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+    </table></td>
+    <td width="16%" valign="top"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-goruntu.png" width="48" height="44"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-alemlererahmet.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="AlemlereRahmet.mp4">Alemlere Rahmet </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-hacerbakanhoca.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="hacerbakanhoca.wmv">Hac Vaaz </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-alparslan.jpg" width="93" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="aparslan.WMV">Alparslan</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-esmahusna.jpg" width="97" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="esmahusn.WMV">Esmaül Hüsna</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-mevlevi.jpg" width="113" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mevlevi.WMV">Mevlevi</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-seyidina.jpg" width="110" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="seyidna.wmv">Seyidün Nebi</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-yarabm.jpg" width="95" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="yarab.WMV">Yarabbil Mustafa</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-yarabb.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="yarabb.wmv">Ya Rabb</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-gulenbebek.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="gulenbebek.exe">Gülen Bebek</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-mehter.jpg" width="110" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mehter.flv">Mehter</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-yarady.jpg" width="96" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="yyetenek.wmv">Yaradılmış Yetenekler</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-canakkalem.jpg" width="82" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="canakkaledestan.wmv">Çanakkale Destanı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-pehlivan.jpg" width="101" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="pehlivan.WMV">Pehlivan</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-daggorev.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="daglar.WMV">Dağların Görevi</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-arnavutca.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="arnavutca_a_ramadani_1.wmv">Arnavutca İlahi</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-misafir.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="misafir.wmv">Misafir</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-bahoca.jpg" width="97" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="BayramAliHocaTurkler.flv">Bayram Ali Hoca Türkler </a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-guzelruya.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="guzelruya.mp4">Güzel Rüya (Arapça) </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-makammakam.PNG" width="116" height="75"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="makammakam.mp4">Makam Makam Hafız Çocuk </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+    </table></td>
+    <td width="16%" valign="top"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center" class="style58"><img src="../ooe/o-ses.png" width="48" height="44"></div></td>
+      </tr>
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="istiklal.mp3">İstiklal Marşı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="yar.mp3">Yar</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="donedone.MP3">Döne Döne</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ney1.MP3">Ney 1</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kalksam.mp3">Kalksam</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="garipbulbul.mp3">Garip Bülbül</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="curmum.MP3">Cürmüm İle Geldim</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mevlud3.mp3">Mevlid 3</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="rukuniman.mp3">Rukün İman</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="teseder.mp3">Teşekkür Ederim</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kuslar.mp3">Kuşlar</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="resul.mp3">Resul</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="vahvah.mp3">Vah Vah</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="kedifare.mp3">Kedi İle Fare</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="maksadasik.mp3">Maksadı Aşıkların</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="seyrimde.mp3">Seyrimde</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="dusurmem.mp3">Düşürmem Dilimden</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="birzamanlar.mp3">Bir Zamanlar</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="gulleracmasada.mp3">Güller Açmasada </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="dugun-davet-11.mp3">Düğün-Davet</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="burdah.mp3">Burdah</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="solcennetnehir.mp3">Şol Cennetin Nehirleri</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="karabulutlarda.mp3">Kara Bulutlarda</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="teyemmum.mp3">Teyemmüm</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="uyaneyislaminaslani.mp3">Uyan Ey islamın Aslanı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="Hayati-Kulluha-Lillah.mp3">Hayati-Kulluha-Lillah</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="Ya-Kudus-Nada.mp3">Ya Kudus Nada</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="zalime-la-ilahe.mp3">Zalime La İlahe</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="oldukmusandin.mp3">Öldükmü Sandın</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="BabaBabaArapca%20.mp3">Baba Baba Arapça </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="EzanMescidiAksa.mp3">Ezan Susar mı Mescidi Aksa </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="gbmusiki.mp3">Güzel Bir Musiki</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="benibekliyor(Ramallaha).mp3">Beni Bekliyor (Ramallaha) </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><strong>.</strong></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="http://www.oynaogrenegitimi.com/php/gallery.php"><img src="../ooe/o-fu-ooe-y.PNG" width="213" height="167" border="0"></a></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><strong><a class="yt-simple-endpoint style-scope yt-formatted-string" spellcheck="false" href="https://www.youtube.com/channel/UC10flfvwpwK7ZQo4l7LIusw" dir="auto">Oyna Öğren Eğitimi-Temaşası</a></strong></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+    </table></td>
+    <td width="16%" valign="top"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><span class="style58 style59">S e s l i</span></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-okaraoglu.jpg" width="82" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-acembulbul.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-necipfazil.jpg" width="78" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-yislam.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-erkanmutlu.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-daerzincanli.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-eziya.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-edadslar.jpg" width="95" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-umurare.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-tyuncuoglu.jpg" width="75" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-enoyan.jpg" width="100" height="75"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-dugun.jpg" width="73" height="100"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-ammar.jpg" width="100" height="107"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-etyaf.jpg" width="108" height="100"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp; </td>
+      </tr>
+      <tr>
+        <td>&nbsp; </td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-hbeyaz.PNG" width="108" height="59"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-ogunduz.PNG" width="106" height="63"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-karaburc.jpg" width="135" height="92"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><img src="../ooe/o-cilahi.jpg" width="220" height="100"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+    </table></td>
+    <td width="16%" valign="top"><table width="100%"  border="0" cellspacing="2" cellpadding="2">
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center" class="style58"><img src="../ooe/o-ses.png" width="48" height="44"></div></td>
+      </tr>
+      <tr>
+        <td><div align="left">&nbsp;</div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ezan.WAV">Ezan</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="acembulbul4.mp3">Acem Bülbülleri</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="ensevg1_2.MP3">En Sevgiliye</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="guloluruz.mp3">Gül Oluruz</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="oncuyuzbizing.mp3">Öncüyüz Biz</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="lailh.mp3">Lâ İlahe İllallah</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="fetihmars.MP3">Fetih Marşı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="gencosman.mp3">Mehter Genc Osman</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="humevlam.mp3">Hu Mevlam</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="hesapsor.MP3">Hesap Sor Bana</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="bizdun.mp3">Biz Dünya Çocukları</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="y&#305;ldzalya.mp3">Yıldızlarıda Al Yanına </a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="sehidolm.MP3">Şehidler Ölmez</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="hamzayurek.mp3">Hamza Yürekliler</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="nelerverd.mp3">Neler Vermezdim</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mevlanagibi.mp3">Mevlana Gibi</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="cagri.MP3">Çağrı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mehtercagr.mp3">Mehter Çağrı</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="sozumvar.mp3">Sözüm Var</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="Rasulullah.mp3">Rasulullah</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="basortusu.mp3">Başörtüsü</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="candaniceru.mp3">Candan İceru</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="arnavutca_hasbi_rabbi.mp3">Arnavutca Hasbi Rabbi</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="Rasule.mp3">Rasul'e</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="vaktitaarruz.mp3">Vakt-i Taarruz</a> </div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="mevlid_1.mp3">Mevlid Tevhid Bahri</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="hayat-iman-ve-cihad.mp3">Hayat İman Ve Cihad</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="EHI%20ENTE%20HURRUN-Kardesim%20sen%20ozgursun.mp3">EHI ENTE HURRUN</a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="CennetineKoyBizi.mp3">Cennetine Koy Bizide </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="BanaNeAmarikadan(h.beyaz).mp3">Bana Ne Amarikadan </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="aydinl&#305;gin.mp3">Aydınlığın Şarkısı </a></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="MASALLAH.mp3">MAŞALLAH</a></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><strong>.</strong></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><div align="center"><strong>.</strong></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><a href="http://www.oynaogrenegitimi.com/php/gallery.php"><img src="../ooe/o-tsergi.PNG" width="200" height="100" border="0"></a></div></td>
+      </tr>
+      <tr>
+        <td><div align="center"><strong><a href="http://www.oynaogrenegitimi.com/php/gallery.php">T e m a ş a &nbsp;&nbsp;S e r g i s i</a> </strong></div></td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td>&nbsp;</td>
+      </tr>
+      <tr>
+        <td><p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p>
+          <p>&nbsp;</p></td>
+      </tr>
+    </table></td>
+  </tr>
+  <tr>
+    <td colspan="6">&nbsp;</td>
+  </tr>
+  <tr>
+    <td colspan="6">
+	<table width="99%"  border="0" align="center" cellpadding="2" cellspacing="2">
+  <tr valign="middle">
+    <td width="40%">
+      <span class="style14"><strong>İletişim : <a href="mailto:ooe@oynaogrenegitimi.com">ooe@oynaogrenegitimi.com</a></strong></span></td>
+    <td width="60%" valign="middle"><form name="formbase" method="post" action="../oyunlar/php/emailbase.php" target="_blank">
+	<input type="hidden" name="btnne" value="0">
+      <span class="style14"><strong>e-posta grubumuz üyeliği için </strong>:</span>        
+      <input name="email" type="text" id="email" size="20">
+      <input type="Button" name="ekle" value="KAYIT OL" onclick="document.formbase.btnne.value=0;document.formbase.submit();">
+      <input type="Button" name="sil" value="KAYIT SİL" onclick="document.formbase.btnne.value=1;document.formbase.submit();">
+</form></td>
+  </tr>
+</table>
+	
+	</td>
+  </tr>
+  <tr>
+    <td colspan="6" bgcolor="#FFFFFF" class="style5" span> 
+	
+	<table width="99%"  border="0" align="center" cellpadding="2" cellspacing="2">
+	<tr>
+    <td width="75%" valign="bottom" bgcolor="#FFFFFF" class="style5" span> <span class="style24">Emeği Geçen Arkadaşlarımıza Teşekkür Ederim. Mevlam Yar ve Yardımcıları Olsun.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <img src="../ooe/yukleniyor.gif" width="214" height="15"></span></td>
+    <td  valign="bottom"><iframe name="sayac" src="../php/sayac.php" id="sayac" width="160" 
+	height="25" frameborder="0" marginwidth="0" marginheight="0"></iframe></td>
+  </tr>
+</table>
+
+</td>
+  </tr>
+  <tr>
+    <td colspan="4" bgcolor="#FFFFFF" class="style5" span><span class="style20">ur'an-ı Kerim Hadis insan müslüman islami oyun ders bilgilendirme kütüphane musiki islamic games ödev değişik görüntü ses ilahi ezgi şiir şaka bilgilendirme ders anlatı yardım ayet hadis atasözü tarih vakit namaz ezan abdest cep telefon mücadele davet resim bilgisayar anket değişik soru e-posta teşekkür insan kış gece pardus linux www.oynaogrenegitimi.com oyna öğren eğitimi oyna ogren egitimi memleket vize taşınabilir program mekke medine küdüs faruk umut</span></td>
+    <td colspan="2">&nbsp;</td>
+  </tr>
+</table>
+</body>
+</html>

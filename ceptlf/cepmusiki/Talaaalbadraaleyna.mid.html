@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Tala'al Bedru Aleyna (1) - Oyna Öğren Eğitimi</title>
+<style>
+  body { margin:0; padding:15px; background:#1a1a2e; color:#fff; font-family:Arial, sans-serif; display:flex; align-items:center; justify-content:center; min-height:100vh; box-sizing:border-box; }
+  .kutu { width:100%; max-width:480px; background:#16213e; padding:25px 20px; border-radius:14px; box-shadow:0 8px 25px rgba(0,0,0,0.45); text-align:center; border:1px solid #0f3460; }
+  .ikon { font-size:44px; margin-bottom:8px; }
+  h2 { margin:0 0 6px 0; font-size:20px; color:#f0a500; }
+  p { margin:0 0 18px 0; font-size:13px; color:#b8c1ec; }
+  .oynatici-bar { background:#0f3460; padding:14px 16px; border-radius:10px; display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+  #oynatBtn { width:44px; height:44px; border-radius:50%; border:none; background:#f0a500; color:#1a1a2e; font-size:18px; font-weight:bold; cursor:pointer; flex-shrink:0; }
+  #oynatBtn:hover { background:#ffc107; }
+  .ilerleme-kapsayici { flex:1; background:#1a1a2e; height:8px; border-radius:4px; overflow:hidden; }
+  #ilerlemeCubuk { width:0%; height:100%; background:#f0a500; transition:width 0.1s linear; }
+  #sureYazi { font-size:12px; color:#fff; min-width:42px; text-align:right; }
+  .alt-bar { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:10px 18px; background:#0f3460; color:#fff; text-decoration:none; border-radius:6px; font-size:14px; border:1px solid #f0a500; cursor:pointer; }
+  .btn:hover { background:#f0a500; color:#1a1a2e; font-weight:bold; }
+</style>
+<style id="ooe-mobil-uyum">html,body{max-width:100%;overflow-x:hidden}ruffle-player,object,embed,iframe,canvas{max-width:100%!important}@media(max-width:768px){h1,[style*="letter-spacing"]{letter-spacing:2px!important;font-size:clamp(17px,4.8vw,26px)!important;word-break:break-word}ruffle-player,object,embed{width:100%!important;height:auto!important;min-height:270px!important}}</style></head>
+<body>
+  <div class="kutu">
+    <div class="ikon">🎶</div>
+    <h2>Tala'al Bedru Aleyna (1)</h2>
+    <p id="durumYazi">Dinlemek için Oynat (▶) tuşuna basın</p>
+    <div class="oynatici-bar">
+      <button id="oynatBtn" onclick="oynatDurdur()">▶</button>
+      <div class="ilerleme-kapsayici"><div id="ilerlemeCubuk"></div></div>
+      <div id="sureYazi">00:00</div>
+    </div>
+    <div class="alt-bar">
+      <button class="btn" onclick="if(window.history.length > 1){window.history.back();}else{window.location.href='/oynaogrenegitimi/index.html';}">← Geri Dön</button>
+      <button class="btn" onclick="dosyaIndir('Talaaalbadraaleyna.mid')">⬇ MIDI İndir</button>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+    let caliyor = false;
+    let zamanlayicilar = [];
+    let sayacInterval = null;
+    let toplamSure = 0;
+    let baslangicZamani = 0;
+    let notalar = null;
+
+    function midiAyristir(buffer) {
+      const v = new DataView(buffer);
+      let pos = 0;
+      const okuStr = (n) => { let s = ''; for(let i=0;i<n;i++) s += String.fromCharCode(v.getUint8(pos++)); return s; };
+      const oku32 = () => { const r = v.getUint32(pos); pos += 4; return r; };
+      const oku16 = () => { const r = v.getUint16(pos); pos += 2; return r; };
+      const okuVar = () => {
+        let val = 0, b;
+        do { b = v.getUint8(pos++); val = (val << 7) | (b & 0x7f); } while (b & 0x80);
+        return val;
+      };
+
+      if (okuStr(4) !== 'MThd') return [];
+      oku32();
+      oku16();
+      const trackSayisi = oku16();
+      const bolum = oku16();
+      let tempo = 500000;
+      const olaylar = [];
+
+      for (let t = 0; t < trackSayisi; t++) {
+        if (pos >= buffer.byteLength) break;
+        const tip = okuStr(4);
+        const uzunluk = oku32();
+        const bitis = pos + uzunluk;
+        if (tip !== 'MTrk') { pos = bitis; continue; }
+
+        let tick = 0;
+        let sonDurum = 0;
+        while (pos < bitis) {
+          tick += okuVar();
+          let durum = v.getUint8(pos);
+          if (durum < 0x80) { durum = sonDurum; } else { pos++; sonDurum = durum; }
+
+          if (durum === 0xff) {
+            const metaTip = v.getUint8(pos++);
+            const metaUz = okuVar();
+            if (metaTip === 0x51 && metaUz === 3) {
+              tempo = (v.getUint8(pos) << 16) | (v.getUint8(pos+1) << 8) | v.getUint8(pos+2);
+            }
+            pos += metaUz;
+          } else if (durum === 0xf0 || durum === 0xf7) {
+            pos += okuVar();
+          } else {
+            const cmd = durum & 0xf0;
+            const kanal = durum & 0x0f;
+            const p1 = v.getUint8(pos++);
+            const p2 = (cmd === 0xc0 || cmd === 0xd0) ? 0 : v.getUint8(pos++);
+            if (kanal !== 9) {
+              if (cmd === 0x90 && p2 > 0) olaylar.push({ tick, tip: 'on', nota: p1, hiz: p2 });
+              else if (cmd === 0x80 || (cmd === 0x90 && p2 === 0)) olaylar.push({ tick, tip: 'off', nota: p1 });
+            }
+          }
+        }
+        pos = bitis;
+      }
+
+      olaylar.sort((a, b) => a.tick - b.tick);
+      const saniyePerTick = (tempo / 1000000) / bolum;
+      const aktif = {};
+      const sonuc = [];
+
+      for (const o of olaylar) {
+        const sn = o.tick * saniyePerTick;
+        if (o.tip === 'on') {
+          aktif[o.nota] = { basla: sn, hiz: o.hiz };
+        } else if (aktif[o.nota]) {
+          const sure = Math.max(0.08, Math.min(2.5, sn - aktif[o.nota].basla));
+          sonuc.push({ basla: aktif[o.nota].basla, sure, nota: o.nota, hiz: aktif[o.nota].hiz });
+          delete aktif[o.nota];
+        }
+      }
+      return sonuc;
+    }
+
+    function notaCal(nota, basla, sure, hiz) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const frekans = 440 * Math.pow(2, (nota - 69) / 12);
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(frekans, basla);
+
+      const sesSeviyesi = (hiz / 127) * 0.22;
+      gain.gain.setValueAtTime(0.001, basla);
+      gain.gain.exponentialRampToValueAtTime(Math.max(0.01, sesSeviyesi), basla + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, basla + sure);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(basla);
+      osc.stop(basla + sure + 0.03);
+      zamanlayicilar.push(osc);
+    }
+
+    function durdur() {
+      caliyor = false;
+      document.getElementById('oynatBtn').textContent = '▶';
+      zamanlayicilar.forEach(o => { try { o.stop(); } catch(e) {} });
+      zamanlayicilar = [];
+      clearInterval(sayacInterval);
+    }
+
+    async function oynatDurdur() {
+      if (caliyor) { durdur(); return; }
+
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') await audioCtx.resume();
+
+      if (!notalar) {
+        document.getElementById('durumYazi').textContent = 'Yükleniyor...';
+        const resp = await fetch('Talaaalbadraaleyna.mid');
+        const buf = await resp.arrayBuffer();
+        notalar = midiAyristir(buf);
+        toplamSure = notalar.reduce((m, n) => Math.max(m, n.basla + n.sure), 0);
+      }
+
+      caliyor = true;
+      document.getElementById('oynatBtn').textContent = '⏸';
+      document.getElementById('durumYazi').textContent = 'Çalıyor...';
+
+      const simdi = audioCtx.currentTime + 0.05;
+      baslangicZamani = Date.now();
+      for (const n of notalar) {
+        notaCal(n.nota, simdi + n.basla, n.sure, n.hiz);
+      }
+
+      sayacInterval = setInterval(() => {
+        const gecen = (Date.now() - baslangicZamani) / 1000;
+        if (gecen >= toplamSure) {
+          durdur();
+          document.getElementById('ilerlemeCubuk').style.width = '100%';
+          document.getElementById('durumYazi').textContent = 'Tamamlandı';
+          return;
+        }
+        const yuzde = Math.min(100, (gecen / toplamSure) * 100);
+        document.getElementById('ilerlemeCubuk').style.width = yuzde + '%';
+        const dk = String(Math.floor(gecen / 60)).padStart(2, '0');
+        const sn = String(Math.floor(gecen % 60)).padStart(2, '0');
+        document.getElementById('sureYazi').textContent = dk + ':' + sn;
+      }, 150);
+    }
+
+    function dosyaIndir(dosyaAdi) {
+      fetch(dosyaAdi).then(r => r.blob()).then(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = dosyaAdi;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+  </script>
+<script src="../../kisisel_kisayol.js?v=45"></script></body>
+</html>

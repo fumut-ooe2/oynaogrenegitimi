@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+
+
+<html>
+
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><script src="../../ruffle/ruffle.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 6px; overflow-x: hidden; }
+  img { max-width: 100%; height: auto; }
+  table { max-width: 100% !important; }
+  @media (max-width: 768px) {
+    table, tbody, tr, td { display: block !important; width: 100% !important; text-align: center !important; }
+    td { padding: 4px 0 !important; }
+  }
+</style>
+
+
+
+	<title>Tablo Yap</title>
+
+	<meta http-equiv="Content-Type" content="text/html; charset="utf-8">
+
+<script language="JavaScript" type="text/javascript">
+
+<!--
+
+function AddTable() {
+
+	var widthType = (document.tableForm.widthType.value == "pixels") ? "" : "%";
+
+	var html = '<table border="' + document.tableForm.border.value + '" cellpadding="' + document.tableForm.padding.value + '" ';
+
+	
+
+	html += 'cellspacing="' + document.tableForm.spacing.value + '" width="' + document.tableForm.width.value + widthType + '">\n';
+
+	for (var rows = 0; rows < document.tableForm.rows.value; rows++) {
+
+		html += "<tr>\n";
+
+		for (cols = 0; cols < document.tableForm.columns.value; cols++) {
+
+			html += "<td>&nbsp;</td>\n";
+
+		}
+
+		html+= "</tr>\n";
+
+	}
+
+	html += "</table>\n";
+
+	
+
+	window.opener.insertHTML(html);
+
+	window.close();
+
+}
+
+//-->
+
+</script>
+
+</head>
+
+
+
+<body style="margin: 10px; background: #ffffff;">
+
+
+
+<form name="tableForm">
+
+<table cellpadding="4" cellspacing="0" border="0">
+
+	<tr>
+
+		<td align="right">Satirlar:</td>
+
+		<td><input name="rows" type="text" id="rows" value="2" size="4"></td>
+
+		<td align="left">Sutunlar: 
+
+		  <input name="columns" type="text" id="columns" value="2" size="4"></td>
+
+	</tr>
+
+	<tr>
+
+		<td align="right">Tablo Genislik :</td>
+
+		<td><input name="width" type="text" id="width" value="100" size="4"></td>
+
+		<td align="left">
+
+			<select name="widthType" id="widthType">
+
+				<option value="pixels">pixels</option>
+
+				<option value="percent" selected>Yuzde</option>
+
+			</select>
+
+		</td>
+
+	</tr>
+
+	<tr>
+
+		<td align="right">Kenarlik:</td>
+
+		<td><input name="border" type="text" id="border" value="1" size="4"></td>
+
+		<td align="left">P.</td>
+
+	</tr>
+
+	<tr>
+
+		<td align="right">Hucre:</td>
+
+		<td><input name="padding" type="text" id="padding" value="4" size="4"></td>
+
+		<td>Hucre: 
+
+	  <input name="spacing" type="text" id="0" value="0" size="4"></td>
+
+	</tr>
+
+	<tr>
+
+		<td colspan="3" align="center">
+
+			<input type="button" value="Tablo Yap" onClick="AddTable();" />
+
+			<input type="button" value="Vazgec" onClick="window.close();" />
+
+		</td>
+
+	</tr>
+
+</table>
+
+
+
+</form>
+
+
+
+<script src="../../kisisel_kisayol.js?v=45"></script></body>
+
+</html>
+

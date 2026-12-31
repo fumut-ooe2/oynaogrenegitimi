@@ -1,4 +1,4 @@
-(function(){
+function ooeKisayolBaslat(){
 var KEY="ooe_kisisel_3_kisayol";
 function oku(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
 function yaz(l){ localStorage.setItem(KEY, JSON.stringify(l.slice(0,3))); }
@@ -11,6 +11,7 @@ if(ic){
   }
   return;
 }
+if(document.getElementById("ooe-hizli-kisayol-btn")) return;
 var yol=window.location.href;
 var parcalar=window.location.pathname.split("/").filter(Boolean);
 var dosya=(parcalar.pop()||"").replace(/\.swf\.html$/i,"").replace(/\.(swf|html|htm)$/i,"").replace(/[-_]+/g," ").trim();
@@ -19,19 +20,20 @@ var tHam=(document.title||"").replace(/Oyna Öğren Eğitimi\s*[-:|]?\s*/i,"").r
 var ham=tHam || (dosya&&dosya.toLowerCase()!=="index" ? dosya : klasor) || "Favori Sayfa";
 var baslik=ham.charAt(0).toUpperCase()+ham.slice(1);
 var btn=document.createElement("button");
+btn.id="ooe-hizli-kisayol-btn";
 btn.type="button";
 function durumGuncelle(){
   var varMi=oku().some(function(x){ return x.u===yol; });
   btn.textContent=varMi?"★ Kısayollarda Kayıtlı (Çıkar)":"★ Hızlı Kısayola Ekle ("+baslik+")";
-  btn.style.background=varMi?"#2e7d32":"rgba(0,51,102,0.92)";
+  btn.style.background=varMi?"#2e7d32":"#003366";
 }
-btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;color:#fff;border:2px solid #fff;border-radius:20px;padding:6px 14px;font-size:12px;font-family:Tahoma,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.35);";
+btn.style.cssText="position:fixed;right:15px;bottom:15px;z-index:2147483647;color:#ffffff;border:2px solid #ffc107;border-radius:20px;padding:7px 15px;font-size:12px;font-family:Tahoma,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);";
 btn.onclick=function(){
   var l=oku(), idx=l.findIndex(function(x){ return x.u===yol; });
   if(idx!==-1){ l.splice(idx,1); } else { l.unshift({t:baslik,u:yol}); }
   yaz(l); durumGuncelle();
 };
 durumGuncelle();
-var anaBtn=Array.from(document.querySelectorAll("a,button")).find(function(x){return x.textContent.trim()==="Ana Sayfa";});
-if(anaBtn&&anaBtn.parentElement){ btn.style.position="static"; btn.style.marginRight="8px"; anaBtn.parentElement.insertBefore(btn,anaBtn); } else { document.body.appendChild(btn); }
-})();
+(document.body||document.documentElement).appendChild(btn);
+}
+if(document.readyState==="loading"){ document.addEventListener("DOMContentLoaded", ooeKisayolBaslat); } else { ooeKisayolBaslat(); }

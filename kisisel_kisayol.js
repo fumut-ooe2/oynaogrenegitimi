@@ -23,9 +23,9 @@ btn.type="button";
 function durumGuncelle(){
   var varMi=oku().some(function(x){ return x.u===yol; });
   btn.textContent=varMi?"★ Kısayollarda Kayıtlı (Çıkar)":"★ Hızlı Kısayola Ekle ("+baslik+")";
-  btn.style.background=varMi?"#2e7d32":"rgba(0,51,102,0.9)";
+  btn.style.background=varMi?"#2e7d32":"rgba(0,51,102,0.92)";
 }
-btn.style.cssText="position:fixed;right:12px;bottom:12px;z-index:99999;color:#fff;border:1px solid #fff;border-radius:20px;padding:5px 12px;font-size:11.5px;font-family:Tahoma,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.25);";
+btn.style.cssText="position:fixed;right:14px;bottom:14px;z-index:2147483647;color:#fff;border:2px solid #fff;border-radius:20px;padding:6px 14px;font-size:12px;font-family:Tahoma,sans-serif;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.35);";
 btn.onclick=function(){
   var l=oku(), idx=l.findIndex(function(x){ return x.u===yol; });
   if(idx!==-1){ l.splice(idx,1); } else { l.unshift({t:baslik,u:yol}); }
